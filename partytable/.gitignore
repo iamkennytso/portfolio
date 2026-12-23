@@ -1,0 +1,5 @@
+node_modules/
+*.log
+art3d/cache/
+art3d/out/
+__pycache__/
