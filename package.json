@@ -2,9 +2,12 @@
   "name": "portfolio",
   "version": "0.1.0",
   "private": true,
+  "workspaces": [
+    "partytable"
+  ],
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "npm run build -w partytable && next build",
     "start": "next start",
     "lint": "next lint"
   },

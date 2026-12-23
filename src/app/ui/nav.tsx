@@ -5,7 +5,9 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { useTheme } from "./themeProvider";
 
-const NAV_LINKS = [
+type NavLink = { name: string; href: string; external?: boolean };
+
+const NAV_LINKS: NavLink[] = [
   {
     name: "Home",
     href: "/",
@@ -30,7 +32,33 @@ const NAV_LINKS = [
     name: "Contact",
     href: "/contact",
   },
+  {
+    name: "Party Game",
+    href: "/partytable",
+    external: true,
+  },
 ];
+
+// The party game is a separate app, so it needs a full page load rather than a client-side one.
+function NavAnchor({
+  link: { href, external },
+  className,
+  children,
+}: {
+  link: NavLink;
+  className?: string;
+  children: React.ReactNode;
+}) {
+  return external ? (
+    <a href={href} className={className}>
+      {children}
+    </a>
+  ) : (
+    <Link href={href} className={className}>
+      {children}
+    </Link>
+  );
+}
 
 const currentPathStyles =
   "after:bg-white after:absolute after:h-0.5 after:w-full after:bottom-0 after:left-0 cursor-pointer";
@@ -96,7 +124,7 @@ export default function Nav() {
           {NAV_LINKS.map((link) => {
             const { name, href } = link;
             return (
-              <Link key={name} href={href} className="ml-8 relative">
+              <NavAnchor key={name} link={link} className="ml-4 lg:ml-8 relative">
                 <span
                   className={
                     pathname === href ? currentPathStyles : otherPathStyles
@@ -104,7 +132,7 @@ export default function Nav() {
                 >
                   {name}
                 </span>
-              </Link>
+              </NavAnchor>
             );
           })}
           <button
@@ -112,7 +140,7 @@ export default function Nav() {
             aria-label={
               theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
             }
-            className="ml-8 opacity-70 hover:opacity-100 transition-opacity"
+            className="ml-4 lg:ml-8 opacity-70 hover:opacity-100 transition-opacity"
           >
             {theme === "dark" ? <SunIcon /> : <MoonIcon />}
           </button>
@@ -140,11 +168,11 @@ export default function Nav() {
         {NAV_LINKS.map((link) => {
           const { name, href } = link;
           return (
-            <Link key={name} href={href}>
+            <NavAnchor key={name} link={link}>
               <span className={`${pathname === href ? "underline" : ""}`}>
                 {name}
               </span>
-            </Link>
+            </NavAnchor>
           );
         })}
       </div>
