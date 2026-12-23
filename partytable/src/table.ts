@@ -1,4 +1,4 @@
-/** The two sides in a two-player game: the near side, then the far side. */
+/** The two sides in a two-player game: the one on the left, then the one on the right. */
 export const SIDES = [{ name: 'Red', hex: 0xff4d5e }, { name: 'Blue', hex: 0x3fa7ff }]
 export const css = (hex: number) => '#' + hex.toString(16).padStart(6, '0')
 

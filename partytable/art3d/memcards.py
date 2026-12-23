@@ -36,12 +36,18 @@ def on(c, col, m): t = Image.new('RGBA', (W, H), rgb(col) + (255,)); t.putalpha(
 def cut(m, by): return Image.fromarray((np.asarray(m, float) * np.asarray(by, float) / 255).astype('uint8'))
 def panel(c, a, b, kind, k=.16):
     p = grad(a, b).convert('RGBA'); p.putalpha(inner); c.alpha_composite(p); on(c, '#ffffff', cut(motif(kind).point(lambda v: int(v * k)), inner))
+# Each cat is there twice, like a king or queen, so there is no wrong way up. The two halves meet on a slant.
+_d = ((Y - H / 2 + K) - .24 * (X - W / 2)) / K      # Below the line is more than 0. The pictures turn about the middle of the panel.
+TOP = Image.fromarray((np.clip(.5 - _d, 0, 1) * 255).astype('uint8')); LINE = Image.fromarray((np.clip(2.1 - np.abs(_d), 0, 1) * 255).astype('uint8'))
+UNIT, DROP = 35., dict(persian=5, sphynx=2)      # How big the cats are, and which need to sit lower.
+def turned(i): r = Image.new(i.mode, (W, H)); r.paste(i.rotate(180), (0, -2 * K)); return r      # The panel's middle is one unit above the card's.
 def card(n):
-    a, b, kind = LOOK[n]; c = blank('#fff8ea', '#d9b98c'); panel(c, a, b, kind)
-    t = Image.open(f'{O}/mem-{n}.png').convert('RGBA'); w = 118 * K; t = t.resize((w, round(w * t.height / t.width)), Image.LANCZOS)
-    L = Image.new('RGBA', (W, H)); L.paste(t, ((W - w) // 2, 158 * K - t.height + 3 * K)); al = L.getchannel('A')
-    sh = Image.fromarray(np.roll(np.roll(np.asarray(al), 3 * K, 0), 2 * K, 1)).filter(ImageFilter.GaussianBlur(3 * K)).point(lambda v: int(v * .38)); on(c, '#2a0a20', cut(sh, inner))
-    L.putalpha(cut(al, inner)); c.alpha_composite(L); on(c, '#2a0a20', light(inner, 2, 2, .45)); on(c, '#ffffff', light(outer, 1.2, .8, .7)); return c
+    a, b, kind = LOOK[n]; c = blank('#fff8ea', '#d9b98c'); p = grad(a, b, .30).convert('RGBA'); on(p, '#ffffff', motif(kind).point(lambda v: int(v * .16)))
+    t = Image.open(f'{O}/mem-{n}.png').convert('RGBA'); w = round(2.4 * UNIT * K); t = t.resize((w, round(w * t.height / t.width)), Image.LANCZOS)
+    L = Image.new('RGBA', (W, H)); L.paste(t, ((W - w) // 2, round((4 + DROP.get(n, 0)) * K))); al = np.asarray(L.getchannel('A'))
+    on(p, '#2a0a20', Image.fromarray(np.roll(np.roll(al, 3 * K, 0), 2 * K, 1)).filter(ImageFilter.GaussianBlur(3 * K)).point(lambda v: int(v * .38))); p.alpha_composite(L)
+    both = Image.composite(p, turned(p), TOP); on(both, '#fff8ea', LINE); both.putalpha(inner); c.alpha_composite(both)
+    on(c, '#2a0a20', light(inner, 2, 2, .45)); on(c, '#ffffff', light(outer, 1.2, .8, .7)); return c
 def back():
     c = blank('#fff8ea', '#d9b98c'); panel(c, '#ff6f8f', '#c4224e', 'paws', .13); t = Image.open(f'{O}/mem-back.png').convert('RGBA'); t = t.crop(t.getbbox()); w = 74 * K; t = t.resize((w, round(w * t.height / t.width)), Image.LANCZOS)
     L = Image.new('RGBA', (W, H)); L.paste(t, ((W - w) // 2, (H - 2 * K - t.height) // 2)); al = L.getchannel('A'); on(c, '#5a0820', Image.fromarray(np.roll(np.asarray(al), 4 * K, 0)).filter(ImageFilter.GaussianBlur(3 * K)).point(lambda v: int(v * .5)))

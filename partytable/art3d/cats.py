@@ -144,14 +144,14 @@ def flower(e, f, q):
     for i in range(5): a = i * 2 * math.pi / 5 + .3; blob(at + Vector((.13 * math.cos(a), 0, .13 * math.sin(a))), (.105, .05, .105), m, e)
     blob(at + Vector((0, -.05, 0)), (.07, .05, .07), gold, e)
 def glass(e, f, q):
-    drink, clear = Mat('drink', '#58e0c4', rough=.08, coat=1., emit='#58e0c4', power=.35), Mat('clear', '#eafffb', rough=.05, coat=1., emit='#ffffff', power=.25); g = empty('g', (.42, -1.22, -.14)); g.parent = e; g.rotation_euler = (.10, .16, 0)
+    drink, clear = Mat('drink', '#58e0c4', rough=.08, coat=1., emit='#58e0c4', power=.35), Mat('clear', '#eafffb', rough=.05, coat=1., emit='#ffffff', power=.25); g = empty('g', (.62, -1.22, .10)); g.parent = e; g.rotation_euler = (.10, .16, 0)
     for prof, m in (([(1e-3, 0), (.20, 0), (.19, .03), (.035, .06), (.030, .30), (1e-3, .31)], clear), ([(1e-3, .29), (.31, .60), (1e-3, .605)], drink), ([(.30, .59), (.345, .645), (.325, .655), (.295, .61)], clear)): v, fc = lathe(prof, 48); obj('m', v, fc, m).parent = g
     blob((-.05, -.06, .66), (.085, .08, .08), Mat('olive', '#8dbb2f', rough=.2, coat=1.), g); blob((-.05, -.135, .67), (.03, .02, .03), red, g); tube([(-.14, -.04, .62), (.24, -.02, .86)], .014, gold, g)
 def coin(e, f, q):
-    v, fc = lathe([(1e-3, .05), (.21, .05), (.23, .075), (.27, .07), (.28, .0), (.27, -.05), (1e-3, -.05)], 64); o = obj('coin', v, fc, gold); o.location = (0, -1.02, .20); o.rotation_euler = (math.radians(84), 0, .12); o.parent = e
+    v, fc = lathe([(1e-3, .05), (.21, .05), (.23, .075), (.27, .07), (.28, .0), (.27, -.05), (1e-3, -.05)], 64); o = obj('coin', v, fc, gold); o.location = (.62, -1.10, .36); o.rotation_euler = (math.radians(84), 0, .12); o.parent = e
     # A paw print stamped on it.
-    blob((0, -1.085, .16), (.085, .02, .07), Mat('stamp', '#b97a14', rough=.3, metal=.6), e)
-    for x, z in ((-.11, .24), (-.04, .30), (.04, .30), (.11, .24)): blob((x, -1.085, z), (.032, .02, .04), bpy_stamp(), e)
+    blob((.62, -1.165, .32), (.085, .02, .07), Mat('stamp', '#b97a14', rough=.3, metal=.6), e)
+    for x, z in ((-.11, .40), (-.04, .46), (.04, .46), (.11, .40)): blob((.62 + x, -1.165, z), (.032, .02, .04), bpy_stamp(), e)
 def bpy_stamp(_m=[]):
     if not _m: _m.append(Mat('stamp2', '#b97a14', rough=.3, metal=.6))
     return _m[0]

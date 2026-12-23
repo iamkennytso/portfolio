@@ -7,11 +7,12 @@ import { SIDES, css } from '../table'
 const IMAGES = ['knit', 'knit-far', 'card-back', ...SYMBOLS.map((s) => `card-${s}`)]
 export const MEMORY_ART = IMAGES.map((k) => `art/${k}.webp`)
 const CARD_W = 138, CARD_H = 172
+/** The two players sit side by side, so both scores are along the near edge. */
+const TRAY_X = [-200, 200]
 /** The pictures are three times the design size. */
 const PIC = 1 / 3
 
-/** turn: which way up it lies, so a cat always faces whoever turned it over. */
-interface Card { box: Phaser.GameObjects.Container; pic: Phaser.GameObjects.Image; i: number; busy: boolean; turn: number }
+interface Card { box: Phaser.GameObjects.Container; pic: Phaser.GameObjects.Image; i: number; busy: boolean }
 interface Tray { box: Phaser.GameObjects.Container; plate: Phaser.GameObjects.Graphics; name: Phaser.GameObjects.Text; score: Phaser.GameObjects.Text }
 
 export class Memory extends Stage {
@@ -32,9 +33,9 @@ export class Memory extends Stage {
     this.locked = true
     this.trays = [0, 1].map((p) => {
       const plate = this.add.graphics()
-      const name = this.text(-285, 0, SIDES[p].name, 40)
-      const score = this.text(-165, 0, '0', 52, '#ffe08a')
-      const box = this.add.container(0, 0, [plate, name, score]).setAngle(p ? 180 : 0)
+      const name = this.text(-139, 0, SIDES[p].name, 38)
+      const score = this.text(-71, 0, '0', 52, '#ffe08a')
+      const box = this.add.container(0, 0, [plate, name, score])
       this.root.add(box)
       return { box, plate, name, score }
     })
@@ -42,7 +43,7 @@ export class Memory extends Stage {
       const pic = this.add.image(0, 0, 'card-back').setScale(PIC)
       const box = this.add.container(0, 0, [pic]).setSize(CARD_W, CARD_H).setInteractive({ useHandCursor: true })
       this.root.add(box)
-      const card = { box, pic, i, busy: false, turn: 0 }
+      const card = { box, pic, i, busy: false }
       box.on('pointerdown', () => void this.tap(card))
       return card
     })
@@ -54,21 +55,21 @@ export class Memory extends Stage {
   private gridSpot(i: number) {
     const tall = this.halfH > this.halfW * 1.4
     const cols = tall ? 4 : 6, rows = 24 / cols
-    const size = Math.min((this.halfW * 2 - 50) / (cols * 148), (this.halfH * 2 - 256) / (rows * 182))
-    return { x: ((i % cols) - (cols - 1) / 2) * 148 * size, y: (Math.floor(i / cols) - (rows - 1) / 2) * 182 * size, scale: size, angle: 0 }
+    const size = Math.min((this.halfW * 2 - 50) / (cols * 148), (this.halfH * 2 - 140) / (rows * 182))
+    return { x: ((i % cols) - (cols - 1) / 2) * 148 * size, y: (Math.floor(i / cols) - (rows - 1) / 2) * 182 * size - 50, scale: size, angle: 0 }
   }
 
   private spot(c: Card) {
     const symbol = this.game_.cards[c.i]
     const p = this.game_.piles.findIndex((pile) => pile.includes(symbol))
-    if (p < 0) return { ...this.gridSpot(c.i), angle: c.turn }
-    const n = this.game_.piles[p].indexOf(symbol), second = this.game_.cards.indexOf(symbol) !== c.i ? 5 : 0
-    const x = -95 + n * 41 + second, y = second, turn = p ? -1 : 1
-    return { x: x * turn, y: (this.halfH - 58) * turn + y * turn, scale: 0.46, angle: p ? 180 : 0 }
+    if (p < 0) return this.gridSpot(c.i)
+    const pile = this.game_.piles[p], second = this.game_.cards.indexOf(symbol) !== c.i ? 5 : 0
+    const gap = Math.min(41, 140 / Math.max(1, pile.length - 1))
+    return { x: TRAY_X[p] + 4 + pile.indexOf(symbol) * gap + second, y: this.halfH - 58 + second, scale: 0.46, angle: 0 }
   }
 
   protected arrange() {
-    this.trays.forEach((t, p) => t.box.setPosition(0, (this.halfH - 58) * (p ? -1 : 1)))
+    this.trays.forEach((t, p) => t.box.setPosition(TRAY_X[p], this.halfH - 58))
     if (this.finale) return
     for (const c of this.cards) {
       const s = this.spot(c)
@@ -95,37 +96,33 @@ export class Memory extends Stage {
     this.trays.forEach((t, p) => {
       const on = p === turn, color = SIDES[p].hex
       t.plate.clear()
-      if (on) t.plate.fillStyle(0xffe08a, 0.55).fillRoundedRect(-398, -58, 796, 116, 38)
-      t.plate.fillStyle(0x14302f, 0.35).fillRoundedRect(-388, -42, 776, 96, 30)
-      t.plate.fillStyle(on ? 0xfff8ea : 0xd9cdb8).fillRoundedRect(-388, -48, 776, 96, 30)
-      t.plate.fillStyle(color).fillRoundedRect(-379, -39, 758, 78, 22)
-      t.plate.fillStyle(0x2b0f2a, on ? 0.12 : 0.5).fillRoundedRect(-379, -39, 758, 78, 22)
+      if (on) t.plate.fillStyle(0xffe08a, 0.55).fillRoundedRect(-200, -58, 400, 116, 38)
+      t.plate.fillStyle(0x14302f, 0.35).fillRoundedRect(-192, -42, 384, 96, 30)
+      t.plate.fillStyle(on ? 0xfff8ea : 0xd9cdb8).fillRoundedRect(-192, -48, 384, 96, 30)
+      t.plate.fillStyle(color).fillRoundedRect(-183, -39, 366, 78, 22)
+      t.plate.fillStyle(0x2b0f2a, on ? 0.12 : 0.5).fillRoundedRect(-183, -39, 366, 78, 22)
       t.name.setColor('#fff6e6').setStroke('#4a0f22', 8).setAlpha(on || turn === null ? 1 : 0.7)
       t.score.setStroke('#4a0f22', 8)
       t.score.setText(String(this.game_.piles[p].length))
     })
   }
 
-  private async turnCard(c: Card, up: boolean, by: Who = 0) {
+  private async turnCard(c: Card, up: boolean) {
     c.busy = true
     sfx.flip()
     await this.tween({ targets: c.pic, scaleX: 0, duration: 90, ease: 'Sine.in' })
     c.pic.setTexture(up ? 'card-' + this.game_.cards[c.i] : 'card-back')
-    // Backs always lie the same way, or they would give away which have been seen.
-    c.turn = up ? by * 180 : 0
-    c.box.setAngle(c.turn)
     await this.tween({ targets: c.pic, scaleX: PIC, duration: 120, ease: 'Sine.out' })
     c.busy = false
   }
 
   private async tap(c: Card) {
     if (this.locked) return
-    const by = this.game_.turn
     const r = flip(this.game_, c.i)
     if (r.kind === 'ignored') return
     buzz(12)
     this.locked = true
-    await this.turnCard(c, true, by)
+    await this.turnCard(c, true)
     if (r.kind === 'first') { this.locked = false; return }
     const pair = r.cards.map((i) => this.cards[i])
     if (r.kind === 'miss') {
@@ -170,16 +167,16 @@ export class Memory extends Stage {
     this.time.delayedCall(800, () => p.destroy())
   }
 
-  /** Written both ways up, one for each player. */
   private async announce(words: string, color: number) {
-    const band = this.add.rectangle(0, 0, this.halfW * 2 + 100, 300, 0x2b0f2a, 0.9).setScale(1, 0)
-    const lines = [0, 180].map((a) => this.text(0, a ? -68 : 68, words, 96, css(color)).setStroke('#4a0f22', 16).setAngle(a).setAlpha(0))
-    this.root.add([band, ...lines])
+    const band = this.add.rectangle(0, 0, this.halfW * 2 + 100, 200, 0x2b0f2a, 0.9).setScale(1, 0)
+    const line = this.text(0, 0, words, 110, css(color)).setStroke('#4a0f22', 16).setAlpha(0)
+    this.root.add([band, line])
     await this.tween({ targets: band, scaleY: 1, duration: 160 })
-    this.tweens.add({ targets: lines, alpha: 1, duration: 120 })
+    this.tweens.add({ targets: line, alpha: 1, duration: 120 })
     await this.wait(1200)
-    await this.tween({ targets: [band, ...lines], alpha: 0, duration: 180 })
-    ;[band, ...lines].forEach((x) => x.destroy())
+    await this.tween({ targets: [band, line], alpha: 0, duration: 180 })
+    band.destroy()
+    line.destroy()
   }
 
   private async end() {
@@ -203,19 +200,17 @@ export class Memory extends Stage {
         c.box.setAngle(c.box.angle + 9).setScale(0.46 + 0.4 * m)
       }),
     })
-    // Then one card for each sip slaps down in front of whoever lost.
-    const side = loser === null ? 0 : loser ? -1 : 1
+    // Then one card for each sip slaps down.
     const n = loser === null ? 2 : sips
     for (let k = 0; k < n; k++) {
       const c = this.cards[k], off = k - (n - 1) / 2, gap = Math.min(110, 800 / n)
       this.root.bringToTop(c.box)
-      const to = side ? { x: off * gap, y: side * (300 - Math.abs(off) * 4) } : { x: 0, y: k ? -300 : 300 }
-      void this.tween({ targets: c.box, ...to, angle: (side || 1) * off * 5, scale: 1.05, duration: 190, ease: 'Quad.in' }).then(() => { sfx.deal(); buzz(25); this.cameras.main.shake(70, 0.004) })
+      void this.tween({ targets: c.box, x: off * gap, y: 330 + Math.abs(off) * 4, angle: off * 5, scale: 1.05, duration: 190, ease: 'Quad.in' }).then(() => { sfx.deal(); buzz(25); this.cameras.main.shake(70, 0.004) })
       await this.wait(Math.max(90, 240 - n * 10))
     }
     await this.wait(700)
     this.verdict({
-      angle: loser === null ? null : loser * 180,
+      angle: 0,
       color: loser === null ? 0xffd15a : SIDES[loser].hex,
       big: loser === null ? 'BOTH SIP' : `DRINK ${sips}`,
       small: loser === null ? 'A dead heat' : `${SIDES[loser].name} lost by ${sips} ${sips === 1 ? 'pair' : 'pairs'}`,

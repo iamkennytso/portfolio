@@ -34,5 +34,5 @@ Built: Croc Dentist, Last Sushi, Donut Roulette, Pizza Roulette (any number), Me
 
 Next: Barrel Ghost, Cut the Wire, Dragon's Hoard, Cursed Tarot, Liar's Lantern, Steady Hands (two). Dropped: Tug of War, Hot Potato, Quick Draw.
 
-Memory Match: a match keeps your turn. A card turns over to face whoever tapped it. The martini cats make both sip, the thief cats steal the other side's
+Memory Match: a match keeps your turn. Each cat is on its card both ways up, like a king or queen, so nothing has to turn. The two players sit side by side: both scores are along the near edge and all words read one way up. The martini cats make both sip, the thief cats steal the other side's
 newest pair, and the loser drinks the difference.
