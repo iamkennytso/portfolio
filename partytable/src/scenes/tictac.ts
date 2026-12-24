@@ -1,4 +1,5 @@
 import * as Phaser from 'phaser'
+import { stats } from '../analytics'
 import { paint } from '../art'
 import { doomed, newTac, place, type TacGame, type Who } from '../logic/tictac'
 import { buzz, sfx } from '../sound'
@@ -29,6 +30,7 @@ export class CandyTacToe extends Duel {
 
   create(data: { starter?: Who }) {
     this.stage('tictac-table')
+    stats.played(2)
     paint(this, 'tictac-bubble', 40, 40, (c) => {
       c.beginPath(); c.arc(20, 20, 17, 0, Math.PI * 2); c.fillStyle = 'rgba(255,255,255,.3)'; c.fill(); c.lineWidth = 4; c.strokeStyle = '#fff'; c.stroke()
       c.beginPath(); c.arc(13, 13, 4, 0, Math.PI * 2); c.fillStyle = '#fff'; c.fill()

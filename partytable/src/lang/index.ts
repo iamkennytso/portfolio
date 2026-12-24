@@ -1,5 +1,5 @@
 import { GAMES } from '../games'
-import { SLICES_AND_SUSHI, type Food } from './food'
+import { FOOD_NAMES, type Food } from './food'
 import type { Word } from './words'
 import es from './es'
 import id from './id'
@@ -74,7 +74,7 @@ export function again(line: string): string {
   return t(from.word, from.vars && Object.fromEntries(Object.entries(from.vars).map(([k, v]) => [k, typeof v === 'string' ? again(v) : v])))
 }
 
-export const food = (f: Food) => (now === 'en' ? SLICES_AND_SUSHI[f] : TONGUES[now].food[f])
+export const food = (f: Food) => (now === 'en' ? FOOD_NAMES[f] : TONGUES[now].food[f])
 
 export function game(scene: string) {
   return now === 'en' ? GAMES.find((g) => g.scene === scene)! : TONGUES[now].games[scene]

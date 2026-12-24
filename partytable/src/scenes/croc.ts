@@ -1,3 +1,4 @@
+import { stats } from '../analytics'
 import { paint } from '../art'
 import { newRound, pick, type Round } from '../logic/unlucky'
 import { buzz, sfx } from '../sound'
@@ -40,6 +41,7 @@ export class Croc extends Stage {
 
   create() {
     this.stage('croc')
+    stats.played()
     this.locked = false
     this.mood = 'calm'
     this.side = 'c'

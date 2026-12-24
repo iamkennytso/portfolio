@@ -1,4 +1,5 @@
 import * as Phaser from 'phaser'
+import { stats } from '../analytics'
 import { paint } from '../art'
 import { facing, shuffled, spin } from '../logic/unlucky'
 import { buzz, sfx } from '../sound'
@@ -168,6 +169,7 @@ export class PiranhaRoulette extends Stage {
   }
 
   private async play() {
+    stats.played(this.floats.length)
     this.state = 'spinning'
     this.tweens.add({ targets: this.lines, alpha: 0, duration: 200 })
     // Round the table in order, so the fish swims a lap instead of darting about.

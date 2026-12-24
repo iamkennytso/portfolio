@@ -29,7 +29,6 @@ const es: Tongue = {
     'The lime duck got eaten': 'Se comió al pato lima', 'The ninja duck got eaten': 'Se comió al pato ninja',
     // Pocky Roulette
     'GHOST PEPPER!': '¡CHILE FANTASMA!',
-    'Chocolate': 'Chocolate', 'Strawberry': 'Fresa', 'Matcha': 'Matcha', 'Cookies & Cream': 'Galletas y crema', 'Banana': 'Plátano', 'Almond': 'Almendra',
     // Memory Match
     'PAIR STOLEN!': '¡PAREJA ROBADA!', 'NOTHING TO STEAL': 'NADA QUE ROBAR',
     'A dead heat': 'Empate justo', 'By {n} pair': 'Por {n} pareja', 'By {n} pairs': 'Por {n} parejas',
@@ -78,6 +77,13 @@ const es: Tongue = {
     'sushi-aji': 'Aji (jurel)', 'sushi-kohada': 'Kohada (sábalo)', 'sushi-hotate': 'Hotate (vieira)', 'sushi-tako': 'Tako (pulpo)',
     'sushi-ebi': 'Ebi (langostino)', 'sushi-crab': 'Zuwaigani (cangrejo de nieve)', 'sushi-unagi': 'Unagi (anguila)', 'sushi-tamago': 'Tamago (huevo)',
     'sushi-uni': 'Uni (erizo de mar)', 'sushi-ikura': 'Ikura (huevas de salmón)', 'sushi-ika': 'Ika (calamar)', 'sushi-hokkigai': 'Hokkigai (almeja)',
+    'pocky-darkchoc': 'Chocolate negro', 'pocky-matcha': 'Matcha', 'pocky-banana': 'Plátano', 'pocky-mango': 'Mango',
+    'pocky-milkchoc': 'Chocolate con leche', 'pocky-mint': 'Menta con chocolate', 'pocky-caramel': 'Caramelo salado', 'pocky-orange': 'Naranja',
+    'pocky-grape': 'Uva', 'pocky-lemon': 'Limón', 'pocky-berry': 'Frutos rojos', 'pocky-birthday': 'Tarta de cumpleaños',
+    'pocky-almond': 'Almendra crujiente', 'pocky-dragonfruit': 'Pitahaya', 'pocky-strawberry': 'Fresa', 'pocky-cookies': 'Galletas y crema',
+    'pocky-blueberry': 'Arándano', 'pocky-taro': 'Taro', 'pocky-coconut': 'Coco', 'pocky-peach': 'Melocotón',
+    'pocky-sakura': 'Sakura', 'pocky-sesame': 'Sésamo negro', 'pocky-pistachio': 'Pistacho', 'pocky-coffee': 'Café',
+    'pocky-melon': 'Melón', 'pocky-raspberry': 'Frambuesa', 'pocky-cheesecake': 'Tarta de queso', 'pocky-cinnamon': 'Canela',
   },
   games: {
     pizza: {

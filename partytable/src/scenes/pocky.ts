@@ -1,17 +1,19 @@
 import * as Phaser from 'phaser'
+import { stats } from '../analytics'
 import { PX, paint } from '../art'
-import { newRound, pace, pick, shuffled, type Round } from '../logic/unlucky'
+import { newRound, pace, pick, type Round } from '../logic/unlucky'
+import { POCKY_NAMES } from '../pocky-names'
 import { buzz, sfx } from '../sound'
 import { Stage } from '../stage'
-import { t } from '../lang'
+import { food, t } from '../lang'
+import type { Food } from '../lang/food'
 
-const FLAVOURS = { choc: 'Chocolate', straw: 'Strawberry', matcha: 'Matcha', cream: 'Cookies & Cream', banana: 'Banana', almond: 'Almond' } as const
-type Flavour = keyof typeof FLAVOURS
-const KINDS = Object.keys(FLAVOURS) as Flavour[]
+type Flavour = keyof typeof POCKY_NAMES
+const KINDS = Object.keys(POCKY_NAMES) as Flavour[]
 const IMAGES = ['pocky-table', 'pocky-table-far', 'pocky-box', 'pocky-box-long', 'pocky-sticker', 'ghost-sly', 'ghost-puff', 'ghost-roar', ...KINDS.map((k) => `pocky-${k}`)]
 export const POCKY_ART = IMAGES.map((k) => `art/${k}.webp`)
 
-const COUNT = 28, ROW = COUNT / 2
+const COUNT = KINDS.length, ROW = COUNT / 2
 /** A stick's picture is 384 units tall, the stick running from 2 below its top to 2 above its bottom. */
 const LONG = 380
 
@@ -32,11 +34,10 @@ export class PockyRoulette extends Stage {
 
   create() {
     this.stage('pocky-table')
+    stats.played()
     this.locked = false
     this.round = newRound(COUNT)
-    // An even mix, so no flavour says anything about which one is bad.
-    const mix = shuffled(Array.from({ length: COUNT }, (_, i) => KINDS[i % KINDS.length]))
-    this.sticks = mix.map((flavour, i) => {
+    this.sticks = KINDS.map((flavour, i) => {
       const shadow = this.img(0, 0, `pocky-${flavour}`).setTint(0x0a2a3a).setTintMode(Phaser.TintModes.FILL).setAlpha(0.22)
       const img = this.img(0, 0, `pocky-${flavour}`)
       const box = this.add.container(0, 0, [shadow, img])
@@ -211,6 +212,6 @@ export class PockyRoulette extends Stage {
     this.root.add(embers)
     this.tweens.add({ targets: ghost, y: -45, angle: { from: -4, to: 4 }, duration: 700, yoyo: true, repeat: -1, ease: 'Sine.inOut' })
     await this.lossOver()
-    this.verdict({ angle: null, color: 0xff9a2e, big: t('YOU LOSE!'), small: t(FLAVOURS[s.flavour]), shade: 0.4, again: () => this.scene.restart() })
+    this.verdict({ angle: null, color: 0xff9a2e, big: t('YOU LOSE!'), small: food(`pocky-${s.flavour}` as Food), shade: 0.4, again: () => this.scene.restart() })
   }
 }

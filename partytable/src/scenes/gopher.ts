@@ -1,4 +1,5 @@
 import * as Phaser from 'phaser'
+import { stats } from '../analytics'
 import { gather } from '../gather'
 import { GOAL, HALF, covers, newCat, newGopher, stand, turn, winner, wrap, type Cat, type Gopher } from '../logic/gopher'
 import { facing } from '../logic/unlucky'
@@ -225,6 +226,7 @@ export class GopherGarden extends Stage {
 
   /** Everybody gets a finger on their barrel before anything starts. */
   private ready() {
+    stats.played(this.players.length)
     this.state = 'hold'
     this.check()
   }

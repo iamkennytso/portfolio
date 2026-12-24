@@ -1,4 +1,5 @@
 import * as Phaser from 'phaser'
+import { stats } from '../analytics'
 import { paint } from '../art'
 import { DEAD, foamRise, judge, liquid, losers, newTarget, risen, RISE_MS, words, type Score } from '../logic/pour'
 import { buzz, sfx } from '../sound'
@@ -122,6 +123,7 @@ export class PerfectPour extends Stage {
   }
 
   private begin(n: number) {
+    stats.played(n)
     this.players = n
     this.chips = Array.from({ length: n }, () => {
       const plate = this.add.graphics(), says = this.text(0, 0, '', 36, '#1b1020')

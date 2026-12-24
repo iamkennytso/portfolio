@@ -29,7 +29,6 @@ const zh: Tongue = {
     'The lime duck got eaten': '青柠鸭被吃掉了', 'The ninja duck got eaten': '忍者鸭被吃掉了',
     // Pocky Roulette
     'GHOST PEPPER!': '魔鬼椒！',
-    'Chocolate': '巧克力', 'Strawberry': '草莓', 'Matcha': '抹茶', 'Cookies & Cream': '曲奇奶油', 'Banana': '香蕉', 'Almond': '杏仁',
     // Memory Match
     'PAIR STOLEN!': '被偷走啦！', 'NOTHING TO STEAL': '没东西可偷',
     'A dead heat': '不分胜负', 'By {n} pair': '差{n}对', 'By {n} pairs': '差{n}对',
@@ -77,6 +76,13 @@ const zh: Tongue = {
     'sushi-katsuo': '鲣鱼', 'sushi-hamachi': '黄尾鱼', 'sushi-tai': '鲷鱼', 'sushi-kinmedai': '金目鲷', 'sushi-aji': '竹荚鱼', 'sushi-kohada': '小肌鱼',
     'sushi-hotate': '扇贝', 'sushi-tako': '章鱼', 'sushi-ebi': '鲜虾', 'sushi-crab': '松叶蟹', 'sushi-unagi': '鳗鱼', 'sushi-tamago': '玉子烧',
     'sushi-uni': '海胆', 'sushi-ikura': '三文鱼籽', 'sushi-ika': '鱿鱼', 'sushi-hokkigai': '北极贝',
+    'pocky-darkchoc': '黑巧克力', 'pocky-matcha': '抹茶', 'pocky-banana': '香蕉', 'pocky-mango': '芒果',
+    'pocky-milkchoc': '牛奶巧克力', 'pocky-mint': '薄荷巧克力', 'pocky-caramel': '海盐焦糖', 'pocky-orange': '香橙',
+    'pocky-grape': '葡萄', 'pocky-lemon': '柠檬', 'pocky-berry': '混合莓果', 'pocky-birthday': '生日蛋糕',
+    'pocky-almond': '脆杏仁', 'pocky-dragonfruit': '火龙果', 'pocky-strawberry': '草莓', 'pocky-cookies': '曲奇奶油',
+    'pocky-blueberry': '蓝莓', 'pocky-taro': '香芋', 'pocky-coconut': '椰子', 'pocky-peach': '蜜桃',
+    'pocky-sakura': '樱花', 'pocky-sesame': '黑芝麻', 'pocky-pistachio': '开心果', 'pocky-coffee': '咖啡',
+    'pocky-melon': '蜜瓜', 'pocky-raspberry': '覆盆子', 'pocky-cheesecake': '芝士蛋糕', 'pocky-cinnamon': '肉桂',
   },
   games: {
     pizza: {

@@ -1,4 +1,5 @@
 import * as Phaser from 'phaser'
+import { stats } from '../analytics'
 import { paint } from '../art'
 import { CAP, SPREAD, newCup, press, release, step, type Cup } from '../logic/boba'
 import { buzz, sfx } from '../sound'
@@ -61,6 +62,7 @@ export class SinkingBoba extends Stage {
 
   create() {
     this.stage('boba-table')
+    stats.played()
     this.paintBits()
     this.cup = newCup()
     this.state = 'ready'

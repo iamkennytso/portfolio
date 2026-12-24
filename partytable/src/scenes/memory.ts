@@ -1,4 +1,5 @@
 import * as Phaser from 'phaser'
+import { stats } from '../analytics'
 import { flip, newMemory, outcome, SYMBOLS, type MemoryGame, type Who } from '../logic/memory'
 import { buzz, sfx } from '../sound'
 import { Stage } from '../stage'
@@ -29,6 +30,7 @@ export class Memory extends Stage {
 
   create(data: { starter?: Who }) {
     this.stage('knit')
+    stats.played(2)
     this.game_ = newMemory(data.starter ?? (Math.random() < 0.5 ? 0 : 1))
     this.finale = false
     this.locked = true

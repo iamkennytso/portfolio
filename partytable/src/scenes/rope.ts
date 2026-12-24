@@ -1,4 +1,5 @@
 import * as Phaser from 'phaser'
+import { stats } from '../analytics'
 import { paint } from '../art'
 import { gather, type Spot } from '../gather'
 import { type Rope, height, jump, newRope, noodle, step, tripped } from '../logic/rope'
@@ -150,6 +151,7 @@ export class NoodleRope extends Stage {
   }
 
   private begin() {
+    stats.played(this.cats.length)
     this.state = 'play'
     this.rope = newRope(this.cats.map((c) => Phaser.Math.RadToDeg(Math.atan2(c.spot.y, c.spot.x))))
     this.chef = this.add.image(0, 0, 'rope-chef')

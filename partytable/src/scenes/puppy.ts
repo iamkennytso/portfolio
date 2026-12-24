@@ -1,4 +1,5 @@
 import * as Phaser from 'phaser'
+import { stats } from '../analytics'
 import { paint } from '../art'
 import { at, CLOSE, licks, losers, newRun, say, scoreAt, sniffing, type Run, type Score } from '../logic/puppy'
 import { buzz, sfx } from '../sound'
@@ -78,6 +79,7 @@ export class HungryPuppy extends Stage {
 
     void (async () => {
       this.players = data.players ?? await this.askPlayers(0xffc93d)
+      stats.played(this.players)
       this.chips = Array.from({ length: this.players }, () => {
         const g = this.add.graphics(), words = this.text(0, 0, '', 46, INK)
         const box = this.add.container(0, 0, [g, words])

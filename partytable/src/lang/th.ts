@@ -22,7 +22,6 @@ const th: Tongue = {
     'The purple duck got eaten': 'เป็ดม่วงโดนกิน', 'The orange duck got eaten': 'เป็ดส้มโดนกิน', 'The stripy duck got eaten': 'เป็ดลายทางโดนกิน', 'The spotty duck got eaten': 'เป็ดลายจุดโดนกิน',
     'The lime duck got eaten': 'เป็ดเขียวมะนาวโดนกิน', 'The ninja duck got eaten': 'เป็ดนินจาโดนกิน',
     'GHOST PEPPER!': 'พริกปีศาจ!',
-    'Chocolate': 'ช็อกโกแลต', 'Strawberry': 'สตรอว์เบอร์รี', 'Matcha': 'มัทฉะ', 'Cookies & Cream': 'คุกกี้แอนด์ครีม', 'Banana': 'กล้วย', 'Almond': 'อัลมอนด์',
     'PAIR STOLEN!': 'โดนขโมยคู่!', 'NOTHING TO STEAL': 'ไม่มีอะไรให้ขโมย',
     'A dead heat': 'คะแนนเท่ากัน', 'By {n} pair': 'ห่าง {n} คู่', 'By {n} pairs': 'ห่าง {n} คู่',
     'Hold to pour': 'กดค้างเพื่อริน', '{name}, tap!': '{name} แตะเลย!', 'SPILT': 'หก',
@@ -59,6 +58,13 @@ const th: Tongue = {
     'sushi-hotate': 'โฮตาเตะ (หอยเชลล์)', 'sushi-tako': 'ทาโกะ (ปลาหมึกยักษ์)', 'sushi-ebi': 'เอบิ (กุ้ง)', 'sushi-crab': 'ปูหิมะ',
     'sushi-unagi': 'อุนางิ (ปลาไหล)', 'sushi-tamago': 'ทามาโกะ (ไข่หวาน)', 'sushi-uni': 'อูนิ (ไข่หอยเม่น)', 'sushi-ikura': 'อิคุระ (ไข่ปลาแซลมอน)',
     'sushi-ika': 'อิกะ (ปลาหมึก)', 'sushi-hokkigai': 'ฮอกกิไก (หอยปีกนก)',
+    'pocky-darkchoc': 'ดาร์กช็อกโกแลต', 'pocky-matcha': 'มัทฉะ', 'pocky-banana': 'กล้วย', 'pocky-mango': 'มะม่วง',
+    'pocky-milkchoc': 'ช็อกโกแลตนม', 'pocky-mint': 'มินต์ช็อกโกแลตชิป', 'pocky-caramel': 'คาราเมลเค็ม', 'pocky-orange': 'ส้ม',
+    'pocky-grape': 'องุ่น', 'pocky-lemon': 'เลมอน', 'pocky-berry': 'เบอร์รีรวม', 'pocky-birthday': 'เค้กวันเกิด',
+    'pocky-almond': 'อัลมอนด์ครัช', 'pocky-dragonfruit': 'แก้วมังกร', 'pocky-strawberry': 'สตรอว์เบอร์รี', 'pocky-cookies': 'คุกกี้แอนด์ครีม',
+    'pocky-blueberry': 'บลูเบอร์รี', 'pocky-taro': 'เผือก', 'pocky-coconut': 'มะพร้าว', 'pocky-peach': 'พีช',
+    'pocky-sakura': 'ซากุระ', 'pocky-sesame': 'งาดำ', 'pocky-pistachio': 'พิสตาชิโอ', 'pocky-coffee': 'กาแฟ',
+    'pocky-melon': 'เมลอน', 'pocky-raspberry': 'ราสป์เบอร์รี', 'pocky-cheesecake': 'ชีสเค้ก', 'pocky-cinnamon': 'อบเชย',
   },
   games: {
     pizza: {

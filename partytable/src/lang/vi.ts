@@ -22,7 +22,6 @@ const vi: Tongue = {
     'The purple duck got eaten': 'Vịt tím bị đớp', 'The orange duck got eaten': 'Vịt cam bị đớp', 'The stripy duck got eaten': 'Vịt sọc bị đớp', 'The spotty duck got eaten': 'Vịt đốm bị đớp',
     'The lime duck got eaten': 'Vịt cốm bị đớp', 'The ninja duck got eaten': 'Vịt ninja bị đớp',
     'GHOST PEPPER!': 'ỚT MA!',
-    'Chocolate': 'Sô-cô-la', 'Strawberry': 'Dâu', 'Matcha': 'Matcha', 'Cookies & Cream': 'Kem bánh quy', 'Banana': 'Chuối', 'Almond': 'Hạnh nhân',
     'PAIR STOLEN!': 'MẤT MỘT CẶP!', 'NOTHING TO STEAL': 'KHÔNG CÓ GÌ ĐỂ TRỘM',
     'A dead heat': 'Ngang tài ngang sức', 'By {n} pair': 'Kém {n} cặp', 'By {n} pairs': 'Kém {n} cặp',
     'Hold to pour': 'Giữ để rót', '{name}, tap!': '{name}, chạm đi!', 'SPILT': 'TRÀN',
@@ -59,6 +58,13 @@ const vi: Tongue = {
     'sushi-hotate': 'Hotate (sò điệp)', 'sushi-tako': 'Tako (bạch tuộc)', 'sushi-ebi': 'Ebi (tôm)', 'sushi-crab': 'Zuwaigani (cua tuyết)',
     'sushi-unagi': 'Unagi (lươn Nhật)', 'sushi-tamago': 'Tamago (trứng cuộn)', 'sushi-uni': 'Uni (cầu gai)', 'sushi-ikura': 'Ikura (trứng cá hồi)',
     'sushi-ika': 'Ika (mực)', 'sushi-hokkigai': 'Hokkigai (sò đỏ)',
+    'pocky-darkchoc': 'Sô-cô-la đen', 'pocky-matcha': 'Matcha', 'pocky-banana': 'Chuối', 'pocky-mango': 'Xoài',
+    'pocky-milkchoc': 'Sô-cô-la sữa', 'pocky-mint': 'Bạc hà sô-cô-la', 'pocky-caramel': 'Caramel muối', 'pocky-orange': 'Cam',
+    'pocky-grape': 'Nho', 'pocky-lemon': 'Chanh', 'pocky-berry': 'Dâu rừng thập cẩm', 'pocky-birthday': 'Bánh sinh nhật',
+    'pocky-almond': 'Hạnh nhân giòn', 'pocky-dragonfruit': 'Thanh long', 'pocky-strawberry': 'Dâu', 'pocky-cookies': 'Kem bánh quy',
+    'pocky-blueberry': 'Việt quất', 'pocky-taro': 'Khoai môn', 'pocky-coconut': 'Dừa', 'pocky-peach': 'Đào',
+    'pocky-sakura': 'Hoa anh đào', 'pocky-sesame': 'Mè đen', 'pocky-pistachio': 'Hạt dẻ cười', 'pocky-coffee': 'Cà phê',
+    'pocky-melon': 'Dưa lưới', 'pocky-raspberry': 'Phúc bồn tử', 'pocky-cheesecake': 'Bánh phô mai', 'pocky-cinnamon': 'Quế',
   },
   games: {
     pizza: {

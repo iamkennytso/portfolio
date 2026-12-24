@@ -1,4 +1,5 @@
 import * as Phaser from 'phaser'
+import { stats } from '../analytics'
 import { paint } from '../art'
 import { crawl } from '../logic/pizza'
 import { newRound, pick, type Round } from '../logic/unlucky'
@@ -28,6 +29,7 @@ export class PizzaRoulette extends Stage {
 
   create() {
     this.stage('pizza-table')
+    stats.played()
     this.locked = false
     this.round = newRound(SLICES.length)
     this.slices = SLICES.map(({ key, at: [x, y], heart }) => {

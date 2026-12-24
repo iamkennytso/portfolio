@@ -1,3 +1,4 @@
+import { stats } from '../analytics'
 import { paint } from '../art'
 import { newRound, pace, pick, shuffled, type Round } from '../logic/unlucky'
 import { buzz, sfx } from '../sound'
@@ -24,6 +25,7 @@ export class Sushi extends Stage {
 
   create() {
     this.stage('sushi')
+    stats.played()
     this.locked = false
     this.round = newRound(spots.at.length)
     this.cat = this.add.image(spots.cat[0], spots.cat[1], 'cat-happy').setScale(1 / 1.5)

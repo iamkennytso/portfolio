@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from 'vitest'
 import { GAMES } from '../games'
 import letters from '../fonts/letters.json'
-import { FOODS, SLICES_AND_SUSHI } from './food'
+import { FOODS, FOOD_NAMES } from './food'
 import { LANGS, again, english, food, game, list, lost, speak, t, wrap } from './index'
 import { WORDS, type Word } from './words'
 
@@ -46,7 +46,7 @@ it('lists the losers', () => {
   speak('ja')
   expect(lost([t('Red'), t('Blue')])).toBe('赤と青のまけ！')
 })
-it('knows every food', () => { for (const f of FOODS) expect(SLICES_AND_SUSHI[f], f).toBeTruthy(); expect(Object.keys(SLICES_AND_SUSHI).length).toBe(FOODS.length) })
+it('knows every food', () => { for (const f of FOODS) expect(FOOD_NAMES[f], f).toBeTruthy(); expect(Object.keys(FOOD_NAMES).length).toBe(FOODS.length) })
 it('breaks lines between words, even with no spaces, and never before a stop', () => {
   const wide = (s: string) => s.length
   expect(wrap('Take turns. Tap a slice', 12, wide)).toBe('Take turns.\nTap a slice')

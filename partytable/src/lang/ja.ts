@@ -22,7 +22,6 @@ const ja: Tongue = {
     'The purple duck got eaten': '紫アヒルが食べられた', 'The orange duck got eaten': 'オレンジアヒルが食べられた', 'The stripy duck got eaten': 'しまアヒルが食べられた', 'The spotty duck got eaten': '水玉アヒルが食べられた',
     'The lime duck got eaten': '黄緑アヒルが食べられた', 'The ninja duck got eaten': '忍者アヒルが食べられた',
     'GHOST PEPPER!': '激辛だ！',
-    'Chocolate': 'チョコ', 'Strawberry': 'いちご', 'Matcha': '抹茶', 'Cookies & Cream': 'クッキー&クリーム', 'Banana': 'バナナ', 'Almond': 'アーモンド',
     'PAIR STOLEN!': 'ペアを盗まれた！', 'NOTHING TO STEAL': '盗むものなし',
     'A dead heat': '同点', 'By {n} pair': '{n}ペア差', 'By {n} pairs': '{n}ペア差',
     'Hold to pour': '長押しで注ぐ', '{name}, tap!': '{name}、タップ！', 'SPILT': 'こぼれ',
@@ -57,6 +56,13 @@ const ja: Tongue = {
     'sushi-hamachi': 'はまち', 'sushi-tai': 'たい', 'sushi-kinmedai': '金目鯛', 'sushi-aji': 'あじ', 'sushi-kohada': 'こはだ',
     'sushi-hotate': 'ほたて', 'sushi-tako': 'たこ', 'sushi-ebi': 'えび', 'sushi-crab': 'ずわいがに', 'sushi-unagi': 'うなぎ',
     'sushi-tamago': 'たまご', 'sushi-uni': 'うに', 'sushi-ikura': 'いくら', 'sushi-ika': 'いか', 'sushi-hokkigai': 'ほっき貝',
+    'pocky-darkchoc': 'ダークチョコ', 'pocky-matcha': '抹茶', 'pocky-banana': 'バナナ', 'pocky-mango': 'マンゴー',
+    'pocky-milkchoc': 'ミルクチョコ', 'pocky-mint': 'チョコミント', 'pocky-caramel': '塩キャラメル', 'pocky-orange': 'オレンジ',
+    'pocky-grape': 'ぶどう', 'pocky-lemon': 'レモン', 'pocky-berry': 'ミックスベリー', 'pocky-birthday': 'バースデーケーキ',
+    'pocky-almond': 'アーモンドクラッシュ', 'pocky-dragonfruit': 'ドラゴンフルーツ', 'pocky-strawberry': 'いちご', 'pocky-cookies': 'クッキー&クリーム',
+    'pocky-blueberry': 'ブルーベリー', 'pocky-taro': 'タロ', 'pocky-coconut': 'ココナッツ', 'pocky-peach': 'もも',
+    'pocky-sakura': 'さくら', 'pocky-sesame': '黒ごま', 'pocky-pistachio': 'ピスタチオ', 'pocky-coffee': 'コーヒー',
+    'pocky-melon': 'メロン', 'pocky-raspberry': 'ラズベリー', 'pocky-cheesecake': 'チーズケーキ', 'pocky-cinnamon': 'シナモン',
   },
   games: {
     pizza: {

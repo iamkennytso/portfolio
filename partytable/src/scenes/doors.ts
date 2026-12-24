@@ -1,4 +1,5 @@
 import * as Phaser from 'phaser'
+import { stats } from '../analytics'
 import { paint } from '../art'
 import { DUDS, newGame, newRound, open, shuffled, suspense, type Game } from '../logic/doors'
 import { buzz, sfx } from '../sound'
@@ -56,6 +57,7 @@ export class PickADoor extends Stage {
   }
 
   private start(players: number, starter?: number) {
+    stats.played(players)
     this.players = players
     this.game_ = newGame(players, Math.random, starter)
     this.chips = Array.from({ length: players }, (_, i) => {

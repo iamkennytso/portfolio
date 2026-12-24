@@ -1,4 +1,5 @@
 import * as Phaser from 'phaser'
+import { stats } from './analytics'
 import { PX, paintCommon } from './art'
 import { buzz, sfx } from './sound'
 import { PLAYERS, css, save, table } from './table'
@@ -30,9 +31,11 @@ export abstract class Stage extends Phaser.Scene {
     this.plate = rendered && background !== 'croc' ? this.add.image(0, 0, background) : null
     if (this.plate) this.root.add(this.plate.setScale(1350 / this.plate.width))
     if (home) {
+      stats.opened(this.scene.key)
       // In a game, the corner is how to play it, and the sound switch is on that page.
       this.corners = [this.button('info', () => this.explain()), this.button('home', () => this.scene.start('menu'))]
     } else {
+      stats.left()
       const sound = this.button(table.muted ? 'soundOff' : 'soundOn', () => {
         table.muted = !table.muted
         save()
@@ -139,11 +142,12 @@ export abstract class Stage extends Phaser.Scene {
   }
 
   /** Starts the clock on a losing cutscene. The scene plays its part, then lossOver waits out the rest, so every game takes the same time. */
-  lossBegins() { this.lostAt = this.time.now }
+  lossBegins() { this.lostAt = this.time.now; stats.over() }
   lossOver() { return this.wait(Math.max(0, this.lostAt + LOSS - this.time.now)) }
 
   /** The end card. Turned to face the loser when the game knows who that is, otherwise written both ways up. */
   verdict(o: { angle: number | null; color: number; big: string; small: string; shade?: number; again: () => void }) {
+    stats.over()
     const shade = this.add.rectangle(0, 0, 4000, 4000, 0x05030a, o.shade ?? 0.72).setInteractive()
     const rays = this.add.graphics()
     for (let i = 0; i < 14; i++) {

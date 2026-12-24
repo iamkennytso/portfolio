@@ -1,4 +1,5 @@
 import * as Phaser from 'phaser'
+import { stats } from '../analytics'
 import { paint } from '../art'
 import { PERFECT, chords, cut, losers, makeCheese, off, side, size, telling, type Cut, type Pt } from '../logic/cheese'
 import { buzz, sfx } from '../sound'
@@ -282,6 +283,7 @@ export class CheeseCutter extends Stage {
   private at(p: Phaser.Input.Pointer): Pt { return [(p.x - this.root.x) / this.root.scale, (p.y - this.root.y) / this.root.scale] }
 
   private start(players: number) {
+    stats.played(players)
     this.players = players
     // One cheese a game, so that everybody has exactly the same job.
     this.cheese = measure(makeCheese(Math.random))
