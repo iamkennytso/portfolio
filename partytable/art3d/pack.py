@@ -20,7 +20,7 @@ for n, dim in (('plate', 1.), ('menu-wood', .74)):
     save(c.point(lambda v: int(v * .45)), ('croc' if n == 'plate' else n) + '-far')
 for k in range(10): save(edges(im(f'bite{k}')), f'bite{k}', 86 if k == 9 else 76)
 for n in ('chew0', 'chew1', 'chew2', 'wink'): save(edges(im(n)), n, 82)
-for n in ('menu-croc', 'menu-cards', 'menu-title'): save(im(n, 'RGBA'), n, 90)
+for n in ('menu-croc', 'menu-cards'): save(im(n, 'RGBA'), n, 90)
 
 def atlas(name, tiles, width):
     """tiles: name -> (RGBA picture, its middle in game units)."""

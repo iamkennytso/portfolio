@@ -1,4 +1,4 @@
-# Party Table
+# Toast Party
 
 Party games for one unfolded phone in the middle of the table. Phaser, TypeScript, Vite; installs as a PWA.
 
@@ -39,6 +39,7 @@ scikit-image pillow`, Python 3.11). `shapes.py` sculpts, `scene.py` lights and p
 render, and `pack.py` writes `public/art`. The memory cats and their blanket are `cats.py`, put on cards by
 `memcards.py`, which goes before `menu.py cards`. The pizza is cut out of a picture, `art3d/pizza.webp`, by `pizza.py`;
 its table is `table.py` and its sardine `sardine.py`. Pocky Roulette's ghost pepper is `ghost.py`, packed by `pizza.py`.
+The name on the menu and the app's icon are `toast.py`.
 Every other game has one script with its own name, which renders and packs everything it needs, its menu picture too.
 
 ## Games

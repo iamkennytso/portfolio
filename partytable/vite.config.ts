@@ -9,14 +9,13 @@ export default defineConfig({
     VitePWA({
       registerType: 'autoUpdate',
       scope: '/partytable',
-      includeAssets: ['icon.svg'],
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,woff2,webp,json}'],
         maximumFileSizeToCacheInBytes: 5_000_000,
       },
       manifest: {
-        name: 'Party Table',
-        short_name: 'Party Table',
+        name: 'Toast Party',
+        short_name: 'Toast Party',
         description: 'Party games for one phone in the middle of the table',
         id: '/partytable',
         start_url: '/partytable',
