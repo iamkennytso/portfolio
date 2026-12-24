@@ -1,4 +1,5 @@
 import * as Phaser from 'phaser'
+import { stats } from '../analytics'
 import { Duel } from '../duel'
 import { t } from '../lang'
 import { lay, newHive, patch, type HiveGame, type Who } from '../logic/hive'
@@ -28,6 +29,7 @@ export class HoneySqueeze extends Duel {
 
   create(data: { starter?: Who }) {
     this.stage('hive-table')
+    stats.played(2)
     this.game_ = newHive(data.starter ?? (Math.random() < 0.5 ? 0 : 1))
     this.jellies = []
     this.locked = false

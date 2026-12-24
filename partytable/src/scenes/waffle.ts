@@ -1,4 +1,5 @@
 import * as Phaser from 'phaser'
+import { stats } from '../analytics'
 import { Duel } from '../duel'
 import { t } from '../lang'
 import { COLS, ROWS, drop, newWaffle, type Pocket, type WaffleGame, type Who } from '../logic/waffle'
@@ -29,6 +30,7 @@ export class WaffleFour extends Duel {
 
   create(data: { starter?: Who }) {
     this.stage('waffle-table')
+    stats.played(2)
     this.game_ = newWaffle(data.starter ?? (Math.random() < 0.5 ? 0 : 1))
     this.berries = []
     this.locked = false

@@ -38,6 +38,23 @@ remembered on the device. Every line goes through `t('The English')`. The Englis
 Names and instructions are in `src/games.ts` and under `games` in each language. Four languages have their own lettering,
 cut down to the letters in use, so after changing any words run `art3d/fonts.py` (it says what it needs at the top).
 
+## Analytics
+
+Firebase Analytics, in the built game only, wherever it is served, this computer included. The web app's config is in
+`src/analytics.ts`. `npm run dev` sends nothing, and prints the events in the console instead, at the verbose level.
+`src/stats.ts` decides what to send, and every game calls `stats.played(howMany)` when it begins.
+
+- `game_start`: `game`, `round` (1, then 2 and up for each Again), `players` where the game knows.
+- `game_end`: the same, and `seconds` it took.
+- `game_replay`: sent beside `game_start` from round 2, with `seconds_between` the end and Again.
+- `game_quit`: `stage` is `setup` (never got going) or `playing`, `seconds` in, and `how`: `home`, or `closed` when the app
+  was shut mid-game, which is only known, and sent, the next time it opens. Starts with neither an end nor a quit never came back.
+- Session length is measured by Analytics itself.
+
+Croc Dentist, Last Sushi, Pizza Roulette, Pocky Roulette, Sinking Boba and Headcount never learn how many are playing.
+To see the details in reports, register `game`, `stage` and `how` as custom dimensions, and `players`, `round`, `seconds` and
+`seconds_between` as custom metrics, in Analytics under Admin, Custom definitions. Plays while offline are not counted.
+
 ## Pictures
 
 The croc and the menu are 3D models rendered by `art3d/`, which needs Blender's Python package (`pip install bpy

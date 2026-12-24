@@ -1,4 +1,5 @@
 import * as Phaser from 'phaser'
+import { stats } from '../analytics'
 import { PX, paint } from '../art'
 import { newRound, pace, pick, shuffled, type Round } from '../logic/unlucky'
 import { buzz, sfx } from '../sound'
@@ -32,6 +33,7 @@ export class PockyRoulette extends Stage {
 
   create() {
     this.stage('pocky-table')
+    stats.played()
     this.locked = false
     this.round = newRound(COUNT)
     // An even mix, so no flavour says anything about which one is bad.

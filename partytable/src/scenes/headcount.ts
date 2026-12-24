@@ -1,4 +1,5 @@
 import * as Phaser from 'phaser'
+import { stats } from '../analytics'
 import { CALM, countAt, KINDS, newCrowd, spread, WALK, where, type Crowd, type Kind, type Walker } from '../logic/headcount'
 import { buzz, sfx } from '../sound'
 import { Stage } from '../stage'
@@ -135,6 +136,7 @@ export class Headcount extends Stage {
   }
 
   private async watch() {
+    stats.played()
     this.hide()
     const taken: { x: number; y: number }[] = []
     this.crowd.walkers.forEach(() => taken.push(this.spot(taken, SIZE)))
@@ -244,6 +246,7 @@ export class Headcount extends Stage {
   }
 
   private async reveal() {
+    stats.over()
     const c = this.crowd, truth = countAt(c)
     await this.lift()
     // Counted in reading order, row by row.

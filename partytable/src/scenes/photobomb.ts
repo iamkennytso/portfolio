@@ -1,4 +1,5 @@
 import * as Phaser from 'phaser'
+import { stats } from '../analytics'
 import { paint } from '../art'
 import { gather, type Spot } from '../gather'
 import { CAT_HALF, FRAME, FRAME_H, FRAME_W, NEVER, catAt, clear, judge, lay, losers, missed, newWalk, words, type Cat, type Shot, type Walk } from '../logic/photobomb'
@@ -177,6 +178,7 @@ export class Photobomb extends Stage {
   }
 
   private async begin() {
+    stats.played(this.crew.length)
     this.state = 'count'
     this.place(true)
     for (const o of [this.back, this.marks]) { o.setVisible(true).setAlpha(0); this.tweens.add({ targets: o, alpha: 1, duration: 400 }) }
