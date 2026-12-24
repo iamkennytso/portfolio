@@ -4,21 +4,7 @@ This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next
 
 [Toast Party](https://toastparty-a2640.web.app) is a set of 18 party games for one unfolded phone in the middle of the table, in seven languages. It is built with Phaser, TypeScript and Vite, and installs as a PWA.
 
-It lives in [`partytable/`](partytable) as an npm workspace and is served at `/toastparty` on this site. To work on the game by itself:
-
-```bash
-npm install
-npm run dev -w partytable
-```
-
-To see it inside the portfolio locally, build it once before starting the Next.js server:
-
-```bash
-npm run build -w partytable
-npm run dev
-```
-
-`npm run build` builds the game first, then the site. See the [game's README](partytable/README.md) for the list of games, design rules, tests and deployment.
+It has [its own repository](https://github.com/iamkennytso/toastParty). `/toastparty` here sends people to its site.
 
 ## Getting Started
 

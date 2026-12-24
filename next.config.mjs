@@ -3,17 +3,17 @@ const nextConfig = {
   images: {
     domains: ['firebasestorage.googleapis.com']
   },
-  // The party game is its own Vite app in partytable/, built into public/toastparty.
-  async rewrites() {
-    return [{ source: '/toastparty', destination: '/toastparty/index.html' }];
-  },
-  // Where the game used to be.
+  // Toast Party used to be served here. It has its own site and repository now.
   async redirects() {
-    return ['/partytable', '/partytable/index.html'].map((source) => ({ source, destination: '/toastparty', permanent: true }));
+    return ['/toastparty', '/toastparty/index.html', '/partytable', '/partytable/index.html'].map((source) => ({
+      source,
+      destination: 'https://toastparty-a2640.web.app',
+      permanent: false,
+    }));
   },
   async headers() {
-    // Next drops trailing slashes, so the game lives just outside its service worker's folder. The old address still
-    // needs its header too, or browsers would refuse the worker that clears the old game away.
+    // Phones that saved the game at an old address still ask for its service worker. These clear the old game away, and
+    // browsers refuse them without this header, as the game lived just outside their folders.
     return ['/toastparty', '/partytable'].map((path) => ({
       source: `${path}/sw.js`,
       headers: [{ key: 'Service-Worker-Allowed', value: path }],

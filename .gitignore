@@ -16,9 +16,6 @@ node_modules
 # production
 /build
 
-# the party game, built from partytable/
-/public/toastparty/
-
 # misc
 .DS_Store
 *.pem

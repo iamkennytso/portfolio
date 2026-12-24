@@ -34,12 +34,12 @@ const NAV_LINKS: NavLink[] = [
   },
   {
     name: "Party Game",
-    href: "/toastparty",
+    href: "https://toastparty-a2640.web.app",
     external: true,
   },
 ];
 
-// The party game is a separate app, so it needs a full page load rather than a client-side one.
+// The party game is a separate site, so it needs a full page load rather than a client-side one.
 function NavAnchor({
   link: { href, external },
   className,
