@@ -4,9 +4,10 @@ Party games for one unfolded phone in the middle of the table. Phaser, TypeScrip
 
     npm run dev      play on this computer, or on a phone on the same wifi at the Network address it prints
     npm test         the rules of each game
-    npm run build    the site, in ../public/partytable
+    npm run build    the site, in ../public/toastparty
 
-It lives at /partytable on the portfolio, whose own build runs this one first. To see it there locally, run
+It lives at /toastparty on the portfolio, whose own build runs this one first. It used to be at /partytable, which sends
+people on; `public/partytable/sw.js` does the same for phones that saved the game there. To see it there locally, run
 `npm run build -w partytable` from the top folder before `npm run dev`.
 
 ## Design rules

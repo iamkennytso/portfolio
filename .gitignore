@@ -17,7 +17,7 @@ node_modules
 /build
 
 # the party game, built from partytable/
-/public/partytable/
+/public/toastparty/
 
 # misc
 .DS_Store

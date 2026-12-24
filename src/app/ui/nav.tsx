@@ -34,7 +34,7 @@ const NAV_LINKS: NavLink[] = [
   },
   {
     name: "Party Game",
-    href: "/partytable",
+    href: "/toastparty",
     external: true,
   },
 ];
