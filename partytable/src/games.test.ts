@@ -11,3 +11,9 @@ test('every game on the menu is a scene with a page of instructions', () => {
     expect(g.end).not.toBe('')
   }
 })
+
+test('the two-player games come last, where the menu gives them their own row', () => {
+  const duels = GAMES.map((g) => !!g.duel)
+  expect(duels.filter(Boolean).length).toBe(4)
+  expect(duels.slice(-4).every(Boolean)).toBe(true)
+})

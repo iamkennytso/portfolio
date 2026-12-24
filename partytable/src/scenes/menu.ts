@@ -59,9 +59,14 @@ export class Menu extends Stage {
 
   protected arrange() {
     const tall = this.halfH > this.halfW * 1.4
-    // Three across on the tall outer screen, five across on the open one.
-    const cols = tall ? 3 : 5, dx = tall ? 325 : 194, dy = tall ? 285 : 188
-    this.games.forEach((g, i) => g.setPosition(((i % cols) - (Math.min(cols, this.games.length - i + (i % cols)) - 1) / 2) * dx, (tall ? -625 : -252) + Math.floor(i / cols) * dy).setScale(tall ? 0.56 : 0.34))
+    // Three across on the tall outer screen, five across on the open one. The two-player games share a row of their own at the bottom.
+    const cols = tall ? 3 : 5, dy = tall ? 285 : 188, duels = GAMES.filter((g) => g.duel).length, others = GAMES.length - duels
+    this.games.forEach((g, i) => {
+      const duel = i >= others, row = duel ? Math.ceil(others / cols) : Math.floor(i / cols)
+      const across = duel ? duels : Math.min(cols, others - row * cols), k = duel ? i - others : i % cols
+      const dx = tall ? (duel ? 244 : 325) : 194
+      g.setPosition((k - (across - 1) / 2) * dx, (tall ? -625 : -252) + row * dy).setScale(tall ? (duel ? 0.5 : 0.56) : 0.34)
+    })
     this.title.setY(tall ? -800 : -400).setScale(tall ? 0.94 : 0.7)
   }
 }

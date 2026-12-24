@@ -1,5 +1,5 @@
-/** Every game, in the order of the menu, with its one page of instructions: a few short steps, then how it ends. */
-export interface Game { scene: string; art: string; name: string; size: number; how: string[]; end: string }
+/** Every game, in the order of the menu, two-player games last, with its one page of instructions: a few short steps, then how it ends. */
+export interface Game { scene: string; art: string; name: string; size: number; how: string[]; end: string; duel?: true }
 
 export const GAMES: Game[] = [
   // Luck: nobody can see it coming.
@@ -76,22 +76,22 @@ export const GAMES: Game[] = [
   },
   // One against one.
   {
-    scene: 'memory', art: 'menu-cards', name: 'Memory Match', size: 0.58,
+    scene: 'memory', art: 'menu-cards', name: 'Memory Match', size: 0.58, duel: true,
     how: ['Two players, Red and Blue. Turn over two cards.', 'A pair is yours to keep, and you go again.', 'No pair? They turn back, and it is the other side’s turn.', 'Match the thief cats to steal the other side’s newest pair.'],
     end: 'Whoever has fewer pairs loses.',
   },
   {
-    scene: 'tictac', art: 'menu-tictac', name: 'Candy Tac Toe', size: 0.45,
+    scene: 'tictac', art: 'menu-tictac', name: 'Candy Tac Toe', size: 0.45, duel: true,
     how: ['Two players, Red and Blue. Take turns to place a candy.', 'You only ever have three. Place a fourth, and your oldest one vanishes.', 'The faded candy is the next to go.'],
     end: 'Get three in a row and the other side loses.',
   },
   {
-    scene: 'waffle', art: 'menu-waffle', name: 'Waffle Four', size: 0.5,
+    scene: 'waffle', art: 'menu-waffle', name: 'Waffle Four', size: 0.5, duel: true,
     how: ['Two players, Red and Blue. Take turns.', 'Tap a column. Your berry rolls down to the lowest free pocket.', 'Line up four: across, up and down, or slanting.', 'Block the other side when they have three.'],
     end: 'Get four in a row and the other side loses.',
   },
   {
-    scene: 'hive', art: 'menu-hive', name: 'Honey Squeeze', size: 0.5,
+    scene: 'hive', art: 'menu-hive', name: 'Honey Squeeze', size: 0.5, duel: true,
     how: ['Two players, Red and Blue. Take turns to place a jelly.', 'Touching jellies of one color are a team. They need an empty space beside them.', 'The edge is a wall. A team that shakes has one space left.', 'Do not fill your own last space.'],
     end: 'A team with no space left gets eaten, and that side loses.',
   },
