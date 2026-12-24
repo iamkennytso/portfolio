@@ -31,7 +31,6 @@ export const WORDS = {
   'The lime duck got eaten': 'lime green', 'The ninja duck got eaten': 'dressed as a ninja',
   // Pocky Roulette
   'GHOST PEPPER!': 'the very hot chilli hidden in one stick, very big',
-  'Chocolate': 'a flavour', 'Strawberry': 'a flavour', 'Matcha': 'a flavour', 'Cookies & Cream': 'a flavour', 'Banana': 'a flavour', 'Almond': 'a flavour',
   // Memory Match
   'PAIR STOLEN!': 'thief cats took a pair of cards', 'NOTHING TO STEAL': 'the thief cats found no pair to take',
   'A dead heat': 'the scores are level', 'By {n} pair': 'lost by one pair', 'By {n} pairs': 'lost by several pairs',

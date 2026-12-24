@@ -29,7 +29,6 @@ const id: Tongue = {
     'The lime duck got eaten': 'Bebek hijau muda dimakan', 'The ninja duck got eaten': 'Bebek ninja dimakan',
     // Pocky Roulette
     'GHOST PEPPER!': 'CABAI SETAN!',
-    'Chocolate': 'Cokelat', 'Strawberry': 'Stroberi', 'Matcha': 'Matcha', 'Cookies & Cream': 'Cookies & Cream', 'Banana': 'Pisang', 'Almond': 'Almond',
     // Memory Match
     'PAIR STOLEN!': 'DICOLONG!', 'NOTHING TO STEAL': 'GAK ADA YANG DICOLONG',
     'A dead heat': 'Seri banget', 'By {n} pair': 'Beda {n} pasang', 'By {n} pairs': 'Beda {n} pasang',
@@ -97,6 +96,13 @@ const id: Tongue = {
     'sushi-ikura': 'Ikura (Telur Salmon)',
     'sushi-ika': 'Ika (Cumi)',
     'sushi-hokkigai': 'Hokkigai (Kerang)',
+    'pocky-darkchoc': 'Cokelat Hitam', 'pocky-matcha': 'Matcha', 'pocky-banana': 'Pisang', 'pocky-mango': 'Mangga',
+    'pocky-milkchoc': 'Cokelat Susu', 'pocky-mint': 'Mint Cokelat Chip', 'pocky-caramel': 'Karamel Asin', 'pocky-orange': 'Jeruk',
+    'pocky-grape': 'Anggur', 'pocky-lemon': 'Lemon', 'pocky-berry': 'Aneka Beri', 'pocky-birthday': 'Kue Ulang Tahun',
+    'pocky-almond': 'Almond Renyah', 'pocky-dragonfruit': 'Buah Naga', 'pocky-strawberry': 'Stroberi', 'pocky-cookies': 'Cookies & Cream',
+    'pocky-blueberry': 'Bluberi', 'pocky-taro': 'Talas', 'pocky-coconut': 'Kelapa', 'pocky-peach': 'Persik',
+    'pocky-sakura': 'Sakura', 'pocky-sesame': 'Wijen Hitam', 'pocky-pistachio': 'Pistachio', 'pocky-coffee': 'Kopi',
+    'pocky-melon': 'Melon', 'pocky-raspberry': 'Rasberi', 'pocky-cheesecake': 'Kue Keju', 'pocky-cinnamon': 'Kayu Manis',
   },
   games: {
     pizza: {

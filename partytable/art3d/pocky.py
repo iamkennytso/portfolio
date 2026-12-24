@@ -1,10 +1,12 @@
-"""Pocky Roulette. pocky.py [quick] sticks|table|box|menu|pack, more than one at once is fine. 100 game units are 1 here."""
+"""Pocky Roulette. pocky.py [quick] sticks [names]|table|box|menu|pack, more than one at once is fine. 100 game units are 1 here."""
 import sys; args = sys.argv[1:]; quick = 'quick' in args; sys.argv[1:] = ['none']
 import os, math, random
 import numpy as np
 from PIL import Image, ImageFilter
 H = os.path.dirname(os.path.abspath(__file__)); O = os.path.join(H, 'out'); P = os.path.join(H, '..', 'public', 'art')
-FLAVOURS = ['choc', 'straw', 'matcha', 'cream', 'banana', 'almond']
+# In the order they lie: down the left of the box, then down the right.
+FLAVOURS = ['darkchoc', 'matcha', 'banana', 'mango', 'milkchoc', 'mint', 'caramel', 'orange', 'grape', 'lemon', 'berry', 'birthday', 'almond', 'dragonfruit',
+    'strawberry', 'cookies', 'blueberry', 'taro', 'coconut', 'peach', 'sakura', 'sesame', 'pistachio', 'coffee', 'melon', 'raspberry', 'cheesecake', 'cinnamon']
 TABLE = (0, -1150, 675, 1150)
 
 def pack():
@@ -20,6 +22,7 @@ def pack():
 
 if args and args != ['pack']:
     from sushi import *
+    import bmesh
     R = random.Random(11)
     def clear():
         for o in list(col.objects):
@@ -37,15 +40,40 @@ if args and args != ['pack']:
     biscuit = Mat('biscuit', rough=.55, coat=.15, sss=.2, sss_r=(1, .6, .3)); (_, by, _z), bc = biscuit.xyz()
     bn = biscuit.add('ShaderNodeTexNoise', i_Scale=7., i_Detail=4.); biscuit.link(bc, bn.inputs['Vector'])
     biscuit.color(biscuit.ramp(bn.outputs[0], [(.3, '#d98a33'), (.5, '#f0ad52'), (.72, '#ffd083')])); biscuit.bump(bn.outputs[0], .3, .03)
-    coat = dict(choc=Mat('choc', '#6b2f16', rough=.16, coat=1.), straw=Mat('straw', '#ff7fa0', rough=.2, coat=1., sss=.2),
-        matcha=Mat('matcha', '#93bd3f', rough=.34, coat=.6), cream=Mat('cream', '#fff6e4', rough=.22, coat=1., sss=.2, sss_r=(1, .8, .6)),
-        banana=Mat('banana', '#ffd93f', rough=.18, coat=1.), almond=Mat('almondc', '#a4561f', rough=.2, coat=1.))
-    def bit(name, c, rough=.35): return Mat(name, c, rough=rough, coat=.5)
-    seed, powder, cookie, nut = bit('seed', '#c4123f'), bit('powder', '#5d8a1e', .7), bit('cookie', '#2b1712', .5), bit('nut', '#f2cd8c', .4)
-    sprinkles = [bit('s%d' % i, c, .2) for i, c in enumerate(('#ff4d6d', '#3fa7ff', '#4ecb71', '#ffffff', '#b07cff'))]
-    drizzle = bit('drizzle', '#ffe9c4', .2)
+    def glaze(name, c, rough=.17, coat=1.): return Mat('coat_' + name, c, rough=rough, coat=coat, sss=.12, sss_r=(1, .6, .5))
+    def bit(name, c, rough=.35, coat=.5): return Mat(name, c, rough=rough, coat=coat)
+    coat = {k: glaze(k, *v) for k, v in dict(darkchoc=('#5a2612',), strawberry=('#ff6795',), matcha=('#8dbb2c', .24), cookies=('#fff1d9',), banana=('#ffd638',), blueberry=('#c0a3ea',),
+        mango=('#ffb012',), taro=('#ae8de6',), milkchoc=('#74351a',), coconut=('#efe4cf', .4, .4), mint=('#7fe0bb',), peach=('#ff937c',), caramel=('#cc7a22',), sakura=('#ffb2c9',),
+        orange=('#ff8416',), sesame=('#38383c',), grape=('#8a3da3',), pistachio=('#b3c948',), lemon=('#ffdf45',), coffee=('#a86f3f', .34, .5), berry=('#b05e78',), melon=('#ffaa5c',),
+        birthday=('#ffc6cd',), raspberry=('#e2356a',), almond=('#a35219',), cheesecake=('#ffe678',), dragonfruit=('#d53bd2',), cinnamon=('#dd6c1c', .34, .5)).items()}
+    # Two melons in one: cantaloupe, then honeydew at the tip, meeting on a slant.
+    m = coat['melon']; (mx, my, _z), _ = m.xyz(); m.color(m.ramp(m.math('ADD', m.math('MULTIPLY', m.math('SUBTRACT', m.math('ADD', my, m.math('MULTIPLY', mx, -.7)), 1.36), 2.), .5), [(.42, '#ffaa5c'), (.58, '#a8d255')]))
+    # Ground coffee and cinnamon are baked into the coating, coarser grains go on top.
+    def dusty(name, base, dark, n0, thick):
+        m = coat[name]; (_, y, _z), co = m.xyz(); n = m.add('ShaderNodeTexNoise', i_Scale=34., i_Detail=3.); m.link(co, n.inputs['Vector'])
+        m.color(m.mix(m.math('MULTIPLY', m.ramp(n.outputs[0], [(n0, '#000000'), (n0 + .1, '#ffffff')]), thick), base, dark)); m.bump(n.outputs[0], .2, .01)
+    dusty('coffee', '#b27a48', '#7d4a26', .5, .5); dusty('cinnamon', '#e2741f', '#a8480f', .5, .6)
+
     RC, TIP, FOOT = .25, 1.9, -.72      # Coating radius, its far end, and where it stops.
+    FACE = (.92, 1.56)                  # Kept clear for the face.
+    WIDE_EYED = ('darkchoc', 'blueberry', 'milkchoc', 'peach', 'caramel', 'sakura', 'orange', 'sesame', 'coffee', 'cinnamon')
+    def on(a, y, out=0.):
+        """A point on the coating, a radians round from the top. The tip is a dome."""
+        r = RC if y < TIP - RC else math.sqrt(max(RC * RC - (y - TIP + RC) ** 2, 1e-6)); return ((r + out) * math.sin(a), y, (r + out) * math.cos(a))
+    def chunk(at, size, mat, e, flat=.7, jag=.22):
+        """A chopped bit with flat faces."""
+        p = np.array([[R.gauss(0, 1) for _ in range(3)] for _ in range(11)]); p /= np.linalg.norm(p, axis=1)[:, None]; p *= np.array([[1 - R.uniform(0, jag)] for _ in range(11)])
+        bm = bmesh.new(); [bm.verts.new(q) for q in p]; bmesh.ops.convex_hull(bm, input=bm.verts); loose = [v for v in bm.verts if not v.link_faces]; bmesh.ops.delete(bm, geom=loose, context='VERTS')
+        me = bpy.data.meshes.new('chunk'); bm.to_mesh(me); bm.free(); me.materials.append(mat.m); o = bpy.data.objects.new('chunk', me); col.objects.link(o)
+        v = o.modifiers.new('v', 'BEVEL'); v.width = .16; v.segments = 3
+        o.location = at; o.scale = (size, size * R.uniform(.65, 1.), size * flat); o.parent = e; return o
+    def cube(at, size, mat, e, a):
+        o = solid_cube(mat); o.location = at; o.scale = (size * R.uniform(.8, 1.2), size * R.uniform(.8, 1.2), size * .6); o.rotation_euler = (R.uniform(-.2, .2), a, R.uniform(0, 1.6)); o.parent = e
+    def solid_cube(mat):
+        me = bpy.data.meshes.new('cube'); bm = bmesh.new(); bmesh.ops.create_cube(bm, size=2.); bm.to_mesh(me); bm.free(); me.materials.append(mat.m); o = bpy.data.objects.new('cube', me); col.objects.link(o)
+        v = o.modifiers.new('v', 'BEVEL'); v.width = .3; v.segments = 4; return o
     def stick(flavour, faces=True, outward=False):
+        R.seed(flavour)
         e = empty('stick', (0, 0, 0))
         solid('b', lambda x, y, z: capsule(x, y, z, (0, -1.72, 0), (0, FOOT + .3, 0), .18, .18), (-.25, -1.95, -.25), (.25, FOOT + .55, .25), biscuit, .018, e, 2)
         def dip(x, y, z):
@@ -53,23 +81,76 @@ if args and args != ['pack']:
             a = np.arctan2(x, z); return np.maximum(d, FOOT - .02 + .07 * np.sin(a * 3 + 1.) + .03 * np.sin(a * 7) - y) - .0
         solid('c', dip, (-.32, FOOT - .2, -.32), (.32, TIP + .05, .32), coat[flavour], .016, e, 3)
         top = lambda x, out=0.: math.sqrt(max(RC * RC - x * x, 0)) + out
-        def scatter(mats, n, size, lo=FOOT + .12, hi=TIP - .1, keep=(.82, 1.52), squash=1.):
-            done = 0
-            while done < n:
-                x, y = R.uniform(-.22, .22), R.uniform(lo, hi)
-                if keep[0] < y < keep[1]: continue
-                s = size * R.uniform(.7, 1.3); blob((x, y, top(x)), (s, s * squash, s * .75), mats[done % len(mats)], e, (0, math.asin(x / RC) * .8, R.uniform(0, 3.1))); done += 1
-        if flavour == 'straw': scatter([seed], 16, .032)
-        if flavour == 'matcha': scatter([powder], 44, .022)
-        if flavour == 'cream': scatter([cookie], 18, .055, squash=.75)
-        if flavour == 'almond': scatter([nut], 17, .066, squash=.7)
-        if flavour == 'banana': scatter(sprinkles, 20, .06, squash=.32)
-        if flavour == 'choc':
-            for y in (-.45, -.05, .35): tube([(x, y + x * .9, top(x, .004)) for x in np.linspace(-.23, .23, 7)], .026, drizzle, e)
+        def spots(n, gap, lo=FOOT + .14, hi=TIP - .1, bias=None, wide=1.25):
+            """Places for n bits, at least gap apart and off the face. bias(y) is how likely a place is to be used."""
+            out = []
+            for _ in range(6000):
+                if len(out) == n: break
+                a, y = R.uniform(-wide, wide), R.uniform(lo, hi)
+                if FACE[0] < y < FACE[1] or (bias and R.random() > bias(y)): continue
+                if any((RC * (a - b)) ** 2 + (y - q) ** 2 < gap * gap for b, q in out): continue
+                out.append((a, y))
+            return out
+        def dots(mat, n, size, gap, long=1., tall=.55, out=0., **kw):
+            for i, (a, y) in enumerate(spots(n, gap, **kw)):
+                s = size * R.uniform(.65, 1.3); m = mat[i % len(mat)] if isinstance(mat, list) else mat
+                # A turn about the stick would tip a long bit into it, so it is stood on the surface first.
+                o = blob(on(a, y, out), (s, s * long, s * tall), m, e); o.rotation_mode = 'QUATERNION'; o.rotation_quaternion = Matrix.Rotation(a, 3, 'Y').to_quaternion() @ Matrix.Rotation(R.uniform(0, 3.1), 3, 'Z').to_quaternion()
+        def chunks(mat, n, size, gap, out=.0, flat=.7, **kw):
+            for i, (a, y) in enumerate(spots(n, gap, **kw)): chunk(on(a, y, out), size * R.uniform(.7, 1.3), mat[i % len(mat)] if isinstance(mat, list) else mat, e, flat)
+        def rods(mat, n, size, long, gap, **kw):
+            for i, (a, y) in enumerate(spots(n, gap, **kw)):
+                q = R.uniform(0, math.pi); l = long * R.uniform(.7, 1.2); da, dy = math.cos(q) * l / RC, math.sin(q) * l
+                tube([on(a + da * k, y + dy * k, size * .5) for k in (-.5, 0, .5)], size, mat[i % len(mat)] if isinstance(mat, list) else mat, e)
+        def ribbon(mat, r, waves, lean=.0, lo=FOOT + .2, hi=.84, swing=.98):
+            """Icing piped side to side along the stick, doubling back on itself."""
+            pts = []
+            for k in np.linspace(0, 1, waves * 14 + 1):
+                q = k * waves * 2 * math.pi + .6; a = swing * math.sin(q); pts.append(on(a, hi - (hi - lo) * k + lean * a + (hi - lo) / waves * .13 * math.sin(2 * q), r * .35))
+            tube(pts, r, mat, e)
+        def curl(mat, r, y=1.7, size=.1):
+            tube([(size * (1 - k * .82) * math.cos(k * 9.5 + 1.2), y + size * (1 - k * .82) * math.sin(k * 9.5 + 1.2), on(0, y)[2] + .0 - size * .18 * (1 - k)) for k in np.linspace(0, 1, 26)], r, mat, e)
+        def blossom(a, y, s, petal, heart):
+            g = empty('blossom', on(a, y, .012)); g.rotation_euler = (0, a, R.uniform(0, 1)); g.parent = e
+            for i in range(5):
+                q = i * 2 * math.pi / 5; blob((.6 * s * math.cos(q), .6 * s * math.sin(q), 0), (.52 * s, .4 * s, .16 * s), petal, g, (0, 0, q))
+            blob((0, 0, .1 * s), (.24 * s, .24 * s, .16 * s), heart, g)
+        f = flavour
+        if f == 'darkchoc': ribbon(bit('dark', '#2a0d06', .1, 1.), .027, 4, .06)
+        if f == 'strawberry': chunks([bit('berrybit', '#d8123c'), bit('berrybit2', '#ff2f5c')], 24, .05, .11)
+        if f == 'matcha': dots([bit('leaf1', '#4f7d12', .7), bit('leaf2', '#66941c', .7)], 60, .024, .055, 1.4, .4)
+        if f == 'cookies': chunks([bit('cookie', '#24130f', .6, .1), bit('cookie2', '#3b231b', .6, .1)], 20, .085, .15, wide=1.05)
+        if f == 'banana': rods([bit('s%d' % i, c, .2) for i, c in enumerate(('#ff5d8f', '#37b6f0', '#ffffff', '#ff7a2f', '#59c96b'))], 26, .019, .1, .13)
+        if f == 'blueberry': dots([bit('blue1', '#7a4fc6'), bit('blue2', '#9a74dc')], 34, .032, .085, 1.15, .35)
+        if f == 'mango':
+            for a, y in spots(20, .16, wide=1.): cube(on(a, y, .004), .058, mango_, e, a)
+        if f == 'taro': ribbon(lilac, .029, 3, .1); curl(lilac, .017)
+        if f == 'milkchoc':
+            w_ = bit('whitechoc', '#ffe9d0', .2, 1.)
+            for y in (-.42, .02, .46): tube([on(a, y + a * .2, .006) for a in np.linspace(-1.45, 1.45, 11)], .024, w_, e)
+        if f == 'coconut': rods([bit('shred', '#ffffff', .55), bit('shred2', '#fffaf0', .55)], 130, .0135, .15, .045)
+        if f == 'mint': chunks([bit('chip', '#3a1c12', .3), bit('chip2', '#52281a', .3)], 21, .072, .15, wide=1.1)
+        if f == 'peach': dots([bit('fuzz', '#ffd35e'), bit('fuzz2', '#ffeaa0')], 60, .02, .055, 1.2)
+        if f == 'caramel': chunks([bit('salt', '#ffffff', .15, 1.), bit('salt2', '#fff1dc', .15, 1.)], 60, .03, .05, .004, .9, bias=lambda y: math.exp(-((y - .3) / .55) ** 2) + .06)
+        if f == 'sakura':
+            petal, heart = bit('petal', '#ffe3ec', .4), bit('heart', '#ff6f9a', .4)
+            blossom(-.15, 1.73, .1, petal, heart); blossom(.35, -.12, .13, petal, heart)
+            for a, y in ((-.6, .3), (.55, .62), (-.35, .74), (-.7, -.42), (.75, .24)): blob(on(a, y, .006), (.055, .085, .02), petal, e, (0, a, R.uniform(0, 3)))
+        if f == 'orange': rods([bit('zest', '#ffd21f'), bit('zest2', '#ffe768')], 90, .0125, .04, .045)
+        if f == 'sesame': dots([bit('sesame1', '#fff3dc'), bit('sesame2', '#e9d8b6')], 38, .02, .085, 1.75, .6, .004)
+        if f == 'pistachio': chunks([bit('pist1', '#d9c98a'), bit('pist2', '#8a9a34'), bit('pist3', '#c9a562'), bit('pist4', '#e4dfa0')], 26, .074, .13, wide=1.1)
+        if f == 'lemon': ribbon(bit('honey', '#ee9a0c', .1, 1.), .028, 4, .06)
+        if f == 'coffee': dots([bit('ground', '#5a3117', .8, .1), bit('ground2', '#7a4a26', .8, .1)], 130, .017, .033, 1.2, bias=lambda y: min(1, max(.05, (y + .75) / 1.1)))
+        if f == 'berry': dots([bit('fleck', '#5e1a33', .3), bit('fleck2', '#7a2745', .3)], 26, .042, .11, 1.5, .4)
+        if f == 'birthday': rods([bit('p%d' % i, c, .2) for i, c in enumerate(('#ff6fa8', '#52b9f2', '#ffd23f', '#5fd08a', '#a884f0', '#ff9348'))], 32, .018, .085, .115)
+        if f == 'almond': chunks([bit('nut1', '#f3bf6c'), bit('nut2', '#e3a04c'), bit('nut3', '#ffd894')], 54, .085, .095, .004, .75, wide=1.08)
+        if f == 'cheesecake': chunks([bit('crumb', '#d99a35', .7, .1), bit('crumb2', '#efbf5e', .7, .1), bit('crumb3', '#c48428', .7, .1)], 170, .031, .034, bias=lambda y: max(.05, 1 - (y + .7) / 1.7))
+        if f == 'dragonfruit': ribbon(pale, .029, 3, .1); curl(pale, .017)
+        if f == 'cinnamon': dots([bit('spice', '#8a3a0c', .8, .1), bit('spice2', '#b35414', .8, .1)], 70, .0115, .05, 1.2)
         if faces:
             # Turned round, mouth toward the tip, so each row looks out at whoever sits on its side.
-            f = empty('face', (0, 1.2, 0)); f.parent = e; f.rotation_euler.z = math.pi if outward else 0
-            dark = flavour in ('choc', 'almond')
+            f = empty('face', (0, 1.24, 0)); f.parent = e; f.rotation_euler.z = math.pi if outward else 0
+            dark = flavour in WIDE_EYED
             for k in (-1, 1):
                 x = k * .105
                 if dark: blob((x, 0, top(x) - .012), (.078, .09, .04), white, f, (0, k * .35, 0))
@@ -78,9 +159,10 @@ if args and args != ['pack']:
             if dark: blob((0, -.14, top(0, -.006)), (.075, .058, .02), white, f)
             tube([(x, -.11 - .055 * (1 - (x / .055) ** 2), top(x, .018)) for x in np.linspace(-.055, .055, 5)], .014, ink, f)
         return e
+    mango_ = bit('mangobit', '#ffc935', .2, 1.); lilac = bit('lilac', '#e2d0ff', .2, 1.); pale = bit('palepink', '#ffc9f6', .2, 1.)
 
     if 'sticks' in args:
-        for f in FLAVOURS:
+        for f in [f for f in FLAVOURS if f in args] or FLAVOURS:
             clear(); lights(); stick(f, outward=True); flat(64, 384, 20 if quick else 80); render('pocky-' + f)
 
     # ---------- the box the sticks are poking out of
@@ -200,7 +282,7 @@ if args and args != ['pack']:
     # ---------- the menu's toy: an open box with sticks fanning out of it
     if 'menu' in args:
         clear(); lights(1.5)
-        for i, f in enumerate(('straw', 'matcha', 'banana', 'cream', 'straw')):
+        for i, f in enumerate(('strawberry', 'matcha', 'birthday', 'cookies', 'taro')):
             a = (i - 2) * -.33; e = stick(f); e.scale = (1.15,) * 3
             e.location = (-math.sin(a) * 1.75 , math.cos(a) * 1.75 - .95, .5 - abs(i - 2) * .06 + i * .02); e.rotation_euler = (0, 0, a)
         # The box in front, its mouth toward the sticks.
