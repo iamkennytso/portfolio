@@ -1,6 +1,6 @@
 import { shuffled, type Rng } from './unlucky'
 
-export const SYMBOLS = ['ginger', 'void', 'rag', 'calico', 'tuxedo', 'blue', 'sphynx', 'persian', 'bengal', 'fold', 'martini', 'thief'] as const
+export const SYMBOLS = ['ginger', 'void', 'rag', 'calico', 'tuxedo', 'blue', 'sphynx', 'persian', 'bengal', 'fold', 'milkshake', 'thief'] as const
 export type SymbolName = (typeof SYMBOLS)[number]
 export type Who = 0 | 1
 
@@ -44,8 +44,8 @@ export function flip(g: MemoryGame, i: number): FlipResult {
   return { kind: 'match', cards, symbol, by, stolen, over: g.piles[0].length + g.piles[1].length === SYMBOLS.length }
 }
 
-/** Who drinks and how much. A tie is one sip each. */
-export function outcome(g: MemoryGame): { loser: Who | null; sips: number } {
+/** Who lost, and by how many pairs. Nobody loses a tie. */
+export function outcome(g: MemoryGame): { loser: Who | null; by: number } {
   const d = g.piles[0].length - g.piles[1].length
-  return d === 0 ? { loser: null, sips: 1 } : { loser: d > 0 ? 1 : 0, sips: Math.abs(d) }
+  return { loser: d === 0 ? null : d > 0 ? 1 : 0, by: Math.abs(d) }
 }

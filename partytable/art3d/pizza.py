@@ -5,7 +5,7 @@ from scipy import ndimage as nd
 H = os.path.dirname(os.path.abspath(__file__)); P = os.path.join(H, '..', 'public', 'art'); O = os.path.join(H, 'out')
 K = 2                                     # Enlarged this much, so edges stay smooth on a sharp screen.
 MID, UNIT = (513, 514), 840 / 790         # The middle of the pizza in the picture, and game units per picture pixel.
-NAMES = {'margherita': 'Margherita', 'buffalo': 'Buffalo Chicken', 'nduja': 'Nduja', 'veggie': 'Veggie', 'pepperoni': 'Pepperoni', 'prosciutto': 'Prosciutto', 'vodka': 'Vodka Pesto Marinara', 'meat': 'Meat Lovers'}      # Clockwise from the top.
+NAMES = {'margherita': 'Margherita', 'buffalo': 'Buffalo Chicken', 'nduja': 'Nduja', 'veggie': 'Veggie', 'pepperoni': 'Pepperoni', 'prosciutto': 'Prosciutto', 'rosa': 'Rosa Pesto Marinara', 'meat': 'Meat Lovers'}      # Clockwise from the top.
 im = Image.open(f'{H}/pizza.webp').convert('RGB'); a = np.asarray(im, float); h, w = a.shape[:2]; Y, X = np.mgrid[0:h, 0:w]
 r, g, b = a[..., 0], a[..., 1], a[..., 2]
 # The table and the shadows in the gaps have next to no green in them; even the sauce has some.

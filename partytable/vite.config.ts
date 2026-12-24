@@ -17,7 +17,7 @@ export default defineConfig({
       manifest: {
         name: 'Party Table',
         short_name: 'Party Table',
-        description: 'Drinking games for one phone in the middle of the table',
+        description: 'Party games for one phone in the middle of the table',
         id: '/partytable',
         start_url: '/partytable',
         scope: '/partytable',

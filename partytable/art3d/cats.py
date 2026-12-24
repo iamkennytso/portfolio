@@ -94,7 +94,7 @@ def cat(paint, eyes='dot', mouth='w', body=None, paws=None, eye='#2a1420', nose=
         k = eyes[s > 0] if isinstance(eyes, tuple) else eyes; arc = lambda *p: tube([q(s * G + s * dx, Z + dz, .02) for dx, dz in p], .034, line, e)
         if k == 'happy': arc((-.16, -.05), (-.09, .10), (.09, .10), (.16, -.05))
         elif k == 'sleep': arc((-.16, .04), (-.09, -.08), (.09, -.08), (.16, .04))
-        elif k == 'tipsy': arc((-.16, .09), (.12, .02), (.12, .0), (-.16, -.07))
+        elif k == 'yum': arc((-.16, .09), (.12, .02), (.12, .0), (-.16, -.07))
         else:
             big = 1.22 if k == 'huge' else 1.; d = lambda dx, dz, size, mat, out: disc(e, f, s * G, Z, dx, dz, size, mat, out + up)
             if mask: d(0, 0, (.19, .05, .165), white, .0); d(.055, 0, (.085, .03, .10), ink, .045); d(.025, .045, (.03, .012, .035), white, .072); continue
@@ -143,10 +143,18 @@ def flower(e, f, q):
     m = Mat('petal2', '#ff5fa2', rough=.4, coat=.4, sss=.3); at = Vector((.50, -.66, 1.72))
     for i in range(5): a = i * 2 * math.pi / 5 + .3; blob(at + Vector((.13 * math.cos(a), 0, .13 * math.sin(a))), (.105, .05, .105), m, e)
     blob(at + Vector((0, -.05, 0)), (.07, .05, .07), gold, e)
-def glass(e, f, q):
-    drink, clear = Mat('drink', '#58e0c4', rough=.08, coat=1., emit='#58e0c4', power=.35), Mat('clear', '#eafffb', rough=.05, coat=1., emit='#ffffff', power=.25); g = empty('g', (.62, -1.22, .10)); g.parent = e; g.rotation_euler = (.10, .16, 0)
-    for prof, m in (([(1e-3, 0), (.20, 0), (.19, .03), (.035, .06), (.030, .30), (1e-3, .31)], clear), ([(1e-3, .29), (.31, .60), (1e-3, .605)], drink), ([(.30, .59), (.345, .645), (.325, .655), (.295, .61)], clear)): v, fc = lathe(prof, 48); obj('m', v, fc, m).parent = g
-    blob((-.05, -.06, .66), (.085, .08, .08), Mat('olive', '#8dbb2f', rough=.2, coat=1.), g); blob((-.05, -.135, .67), (.03, .02, .03), red, g); tube([(-.14, -.04, .62), (.24, -.02, .86)], .014, gold, g)
+def shake(e, f, q):      # A tall strawberry milkshake, hugged to one side: cream, a cherry and a striped straw.
+    pink_shake = Mat('shake', '#ff5c8a', rough=.12, coat=1., sss=.25, sss_r=(1, .4, .4), emit='#ff3d74', power=.12)
+    clear = Mat('clear', '#f4ffff', rough=.05, coat=1., emit='#ffffff', power=.3); cream = Mat('cream', '#fffaf0', rough=.4, coat=.3, sss=.3, emit='#fff6e8', power=.08)
+    cherry = Mat('cherry', '#e0102f', rough=.08, coat=1.); stripe = [Mat('straw' + h, h, rough=.25, coat=.8) for h in ('#e8203c', '#ffffff')]
+    g = empty('shake', (.66, -1.24, -.14)); g.parent = e; g.rotation_euler = (0, .07, 0)
+    for prof, m in (([(1e-3, 0), (.25, 0), (.24, .05), (.09, .09), (.08, .17), (1e-3, .18)], clear), ([(1e-3, .16), (.13, .17), (.20, .34), (.33, .98), (1e-3, .99)], pink_shake), ([(.325, .95), (.37, 1.04), (.35, 1.065), (.31, 1.0)], clear)): v, fc = lathe(prof, 56); obj('m', v, fc, m).parent = g
+    for x, z in ((-.10, .42), (-.14, .62), (-.17, .82)): blob((x, -.20 - .10 * (z - .4), z), (.022, .014, .085), clear, g)      # A shine down the glass.
+    for z, r, fat in ((1.06, .25, .105), (1.19, .165, .09), (1.30, .085, .072)): tube([(r * math.cos(a), r * math.sin(a), z + .025 * a / math.pi) for a in np.linspace(0, 2 * math.pi, 28, endpoint=False)], fat, cream, g, True)
+    blob((0, 0, 1.12), (.22, .22, .17), cream, g); blob((0, 0, 1.38), (.085, .085, .11), cream, g)
+    blob((-.06, -.05, 1.52), (.125, .12, .115), cherry, g); blob((-.10, -.155, 1.555), (.032, .018, .024), white, g); tube([(-.06, -.05, 1.62), (-.10, -.05, 1.76), (-.19, -.05, 1.83)], .016, Mat('stalk', '#4f8f2a', rough=.4), g)
+    a, b = Vector((.12, 0, .96)), Vector((.50, -.02, 2.14))
+    for i in range(9): tube([a.lerp(b, i / 9), a.lerp(b, (i + .5) / 9), a.lerp(b, (i + 1) / 9)], .068, stripe[i % 2], g)
 def coin(e, f, q):
     v, fc = lathe([(1e-3, .05), (.21, .05), (.23, .075), (.27, .07), (.28, .0), (.27, -.05), (1e-3, -.05)], 64); o = obj('coin', v, fc, gold); o.location = (.62, -1.10, .36); o.rotation_euler = (math.radians(84), 0, .12); o.parent = e
     # A paw print stamped on it.
@@ -170,9 +178,9 @@ def sphynx(): return cat(shade('#ffc4b4', '#f7a898'), 'worry', 'frown', ear='big
 def persian(): return cat(flat('#fffdf8'), 'grump', 'frown', ear='small', fluff=.09, cheeks=1., wide=.94, eye='#ff8a3c', extra=crown)
 def bengal(): return cat(leopard, 'slit', 'fangs', body=flat('#f7b04a'), paws=flat('#fff3dc'), eye='#5fd34a')
 def fold(): return cat(shade('#fff0d2', '#ffe0ae'), 'sleep', 'w', ear='fold', cheeks=1., extra=flaps)
-def martini(): return cat(tabby('#c99a7a', '#8a5a40', '#fff6e8'), 'tipsy', 'grin', body=bib('#c99a7a'), paws=flat('#fff6e8'), extra=glass)
+def milkshake(): return cat(tabby('#c99a7a', '#8a5a40', '#fff6e8'), 'yum', 'grin', body=bib('#c99a7a'), paws=flat('#fff6e8'), extra=shake)
 def thief(): return cat(tabby('#a9a4b4', '#6d6779', '#fffaf2'), 'dot', 'smirk', body=jersey, paws=flat('#a9a4b4'), mask=True, extra=coin, blushy=False)
-CATS = [ginger, void, rag, calico, tuxedo, blue, sphynx, persian, bengal, fold, martini, thief]
+CATS = [ginger, void, rag, calico, tuxedo, blue, sphynx, persian, bengal, fold, milkshake, thief]
 
 def back():
     e = empty('paw', (0, 0, 0)); m = Mat('pad', '#ffb3c4', rough=.3, coat=.8, sss=.3, sss_r=(1, .5, .5))

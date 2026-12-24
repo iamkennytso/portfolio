@@ -84,12 +84,12 @@ atlas('croc-teeth', tiles, 1400)
 json.dump(spots['teeth'], open(os.path.join(H, '..', 'src', 'croc-teeth.json'), 'w'))
 print({f: os.path.getsize(f'{P}/{f}') // 1024 for f in sorted(os.listdir(P))}, 'KB')
 
-# Last Sushi and Donut Roulette.
+# Last Sushi.
 def stage(n, name=None, dim=1.):
     c = im(n); save(edges(c, dim), name or n); w, h = c.size
     save(c.crop((0, (h - w) // 2, w, (h + w) // 2)).resize((64, 64)).filter(ImageFilter.GaussianBlur(7)).point(lambda v: int(v * .6)), (name or n) + '-far')
-stage('sushi'); stage('cloth'); stage('knit')
-for n in ('ginger void rag calico tuxedo blue sphynx persian bengal fold martini thief back').split(): save(im('card-' + n, 'RGBA').resize((414, 516), Image.LANCZOS), 'card-' + n, 90); stage('pizza-table', dim=.88)      # The last is from table.py.
+stage('sushi'); stage('knit')
+for n in ('ginger void rag calico tuxedo blue sphynx persian bengal fold milkshake thief back').split(): save(im('card-' + n, 'RGBA').resize((414, 516), Image.LANCZOS), 'card-' + n, 90); stage('pizza-table', dim=.88)      # The last is from table.py.
 for m in ('happy', 'peek', 'shock'):
     t = im('cat-' + m); w, h = t.size; X, Y = np.meshgrid(np.arange(w), np.arange(h)); a = np.clip(np.minimum(np.minimum(X, w - 1 - X), np.minimum(Y, h - 1 - Y)) / 14, 0, 1) * 255
     save(Image.fromarray(np.dstack([np.asarray(t), a.astype('uint8')]), 'RGBA'), 'cat-' + m)
@@ -100,4 +100,4 @@ def soft(t):
     k = a[..., 3] / 255; a[..., 3] *= f + (1 - f) * np.clip((k - .6) / .3, 0, 1)
     return Image.fromarray(a.round().astype('uint8'), 'RGBA')
 import glob
-for f in glob.glob(f'{O}/bit-*.png') + glob.glob(f'{O}/donut-*-[025].png') + [f'{O}/{n}.png' for n in ('goo', 'menu-sushi', 'menu-donut')]: n = os.path.basename(f)[:-4]; save(im(n, 'RGBA') if n == 'goo' else soft(im(n, 'RGBA')), n, 84)
+for f in glob.glob(f'{O}/bit-*.png') + [f'{O}/{n}.png' for n in ('goo', 'menu-sushi')]: n = os.path.basename(f)[:-4]; save(im(n, 'RGBA') if n == 'goo' else soft(im(n, 'RGBA')), n, 84)
