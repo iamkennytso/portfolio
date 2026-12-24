@@ -3,7 +3,7 @@ export const SUSHI_NAMES: Record<string, string> = {
   akami: 'Akami (Lean Tuna)',
   chutoro: 'Chutoro (Medium Fatty Tuna)',
   otoro: 'Otoro (Fatty Tuna)',
-  salmon: 'Sake (Salmon)',
+  salmon: 'Shake (Salmon)',
   katsuo: 'Katsuo (Bonito)',
   hamachi: 'Hamachi (Yellowtail)',
   tai: 'Tai (Sea Bream)',

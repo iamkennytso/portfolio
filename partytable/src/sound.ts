@@ -63,5 +63,5 @@ export const sfx = {
   ghost: () => { tone(330, 0.3, { to: 720, vol: 0.16 }); tone(720, 0.4, { to: 300, vol: 0.14, at: 0.25 }); tone(336, 0.3, { type: 'triangle', to: 730, vol: 0.06 }) },
   inhale: () => { tone(140, 0.3, { type: 'triangle', to: 620, vol: 0.14 }); noise(0.28, 900, 0.15) },
   fire: () => { noise(1.1, 1100, 1); noise(0.8, 3600, 0.35, 0.05); tone(95, 0.8, { type: 'sawtooth', to: 38, vol: 0.2 }) },
-  drink: () => [392, 330, 262, 196].forEach((f, i) => tone(f, 0.3, { type: 'triangle', vol: 0.2, at: i * 0.13 })),
+  lose: () => [392, 330, 262, 196].forEach((f, i) => tone(f, 0.3, { type: 'triangle', vol: 0.2, at: i * 0.13 })),
 }

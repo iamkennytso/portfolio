@@ -3,6 +3,7 @@ import { newRound, pick, type Round } from '../logic/unlucky'
 import { buzz, sfx } from '../sound'
 import { Stage } from '../stage'
 import spots from '../croc-teeth.json'
+import { t } from '../lang'
 
 /** The pictures are rendered in Blender by art3d/; see the README. */
 const PLATE_W = 1350
@@ -143,7 +144,7 @@ export class Croc extends Stage {
     this.cameras.main.shake(320, 0.018)
     this.cameras.main.flash(90, 235, 255, 225)
     this.splash()
-    const word = this.text(0, -20, 'CHOMP!', 230, '#fff27a').setStroke('#c2185b', 34).setAngle(-16).setScale(0.3)
+    const word = this.text(0, -20, t('CHOMP!'), 230, '#fff27a').setStroke('#c2185b', 34).setAngle(-16).setScale(0.3)
     this.root.add(word)
     this.tweens.chain({ targets: word, tweens: [{ scale: 1.12, angle: -5, duration: 170, ease: 'Back.out' }, { scale: 1, angle: -8, duration: 110 }, { y: -330, scale: 0.8, alpha: 0, delay: 130, duration: 200, ease: 'Cubic.in' }] })
     await this.tween({ targets: shot, scaleX: 1.07, scaleY: 0.93, duration: 60, yoyo: true, ease: 'Quad.out' })
@@ -177,7 +178,7 @@ export class Croc extends Stage {
     await this.wait(280)
     show('bite9')
     await this.lossOver()
-    this.verdict({ angle: null, color: 0xff8fc0, big: 'DRINK!', small: 'He got you', shade: 0.42, again: () => this.scene.restart() })
+    this.verdict({ angle: null, color: 0xff8fc0, big: t('YOU LOSE!'), small: t('He got you'), shade: 0.42, again: () => this.scene.restart() })
   }
 
   /** What the snap does to the pond: streaks, rings, flying water, and the fireflies bolt. */

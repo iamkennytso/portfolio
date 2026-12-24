@@ -6,6 +6,8 @@
   "scripts": {
     "dev": "vite --host",
     "build": "tsc --noEmit && vite build",
+    "build:firebase": "tsc --noEmit && vite build --mode firebase",
+    "deploy": "npm run build:firebase && firebase deploy --only hosting",
     "preview": "vite preview --host",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"

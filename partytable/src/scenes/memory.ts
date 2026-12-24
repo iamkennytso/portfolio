@@ -3,6 +3,7 @@ import { flip, newMemory, outcome, SYMBOLS, type MemoryGame, type Who } from '..
 import { buzz, sfx } from '../sound'
 import { Stage } from '../stage'
 import { SIDES, css } from '../table'
+import { t } from '../lang'
 
 const IMAGES = ['knit', 'knit-far', 'card-back', ...SYMBOLS.map((s) => `card-${s}`)]
 export const MEMORY_ART = IMAGES.map((k) => `art/${k}.webp`)
@@ -137,8 +138,7 @@ export class Memory extends Stage {
     buzz([20, 40, 20])
     for (const x of pair) this.sparkle(x.box.x, x.box.y, SIDES[r.by].hex)
     await this.tween({ targets: pair.map((x) => x.box), scale: '*=1.12', duration: 130, yoyo: true })
-    if (r.symbol === 'martini') await this.announce('BOTH SIP!', 0x6ff0d4)
-    if (r.symbol === 'thief') { sfx.steal(); await this.announce(r.stolen ? 'PAIR STOLEN!' : 'NOTHING TO STEAL', 0xffd15a) }
+    if (r.symbol === 'thief') { sfx.steal(); await this.announce(r.stolen ? t('PAIR STOLEN!') : t('NOTHING TO STEAL'), 0xffd15a) }
     await this.collect()
     this.showTurn(this.game_.turn)
     if (r.over) await this.end()
@@ -181,7 +181,7 @@ export class Memory extends Stage {
 
   private async end() {
     this.finale = true
-    const { loser, sips } = outcome(this.game_)
+    const { loser, by } = outcome(this.game_)
     await this.wait(500)
     const dark = this.add.rectangle(0, 0, 4000, 4000, 0x1a0818, 0.8).setAlpha(0)
     this.root.add(dark)
@@ -200,8 +200,8 @@ export class Memory extends Stage {
         c.box.setAngle(c.box.angle + 9).setScale(0.46 + 0.4 * m)
       }),
     })
-    // Then one card for each sip slaps down.
-    const n = loser === null ? 2 : sips
+    // Then one card for each pair it was lost by slaps down, or two for a draw.
+    const n = loser === null ? 2 : by
     for (let k = 0; k < n; k++) {
       const c = this.cards[k], off = k - (n - 1) / 2, gap = Math.min(110, 800 / n)
       this.root.bringToTop(c.box)
@@ -212,8 +212,8 @@ export class Memory extends Stage {
     this.verdict({
       angle: 0,
       color: loser === null ? 0xffd15a : SIDES[loser].hex,
-      big: loser === null ? 'BOTH SIP' : `DRINK ${sips}`,
-      small: loser === null ? 'A dead heat' : `${SIDES[loser].name} lost by ${sips} ${sips === 1 ? 'pair' : 'pairs'}`,
+      big: loser === null ? t('DRAW!') : t('{name} loses!', { name: SIDES[loser].name }),
+      small: loser === null ? t('A dead heat') : t(by === 1 ? 'By {n} pair' : 'By {n} pairs', { n: by }),
       again: () => this.scene.restart({ starter: loser ?? undefined }),
     })
   }

@@ -75,9 +75,9 @@ describe('memory', () => {
     pair(g, 'thief').forEach((i) => (last = flip(g, i)))
     expect(last).toMatchObject({ kind: 'match', stolen: 'ginger', over: false })
     expect(g.piles).toEqual([[], ['ginger', 'thief']])
-    expect(outcome(g)).toEqual({ loser: 0, sips: 2 })
+    expect(outcome(g)).toEqual({ loser: 0, by: 2 })
   })
-  it('ends when every pair is taken; a tie is one sip each', () => {
+  it('ends when every pair is taken; nobody loses a tie', () => {
     const g = newMemory(0)
     let over = false
     SYMBOLS.forEach((s, n) => {
@@ -90,6 +90,6 @@ describe('memory', () => {
     expect(over).toBe(true)
     expect(g.piles[0].length + g.piles[1].length).toBe(12)
     g.piles = [g.cards.slice(0, 6), g.cards.slice(6, 12)]
-    expect(outcome(g)).toEqual({ loser: null, sips: 1 })
+    expect(outcome(g)).toEqual({ loser: null, by: 0 })
   })
 })

@@ -1,0 +1,35 @@
+# Toast Party's own site, https://toastparty-a2640.web.app. Pull requests are tested and built; merging to main also
+# deploys. The portfolio's copy, at /toastparty, is deployed by Vercel as ever.
+name: Toast Party
+on:
+  push:
+    branches: [main]
+    paths: ['partytable/**', 'package-lock.json', '.github/workflows/toastparty.yml']
+  pull_request:
+    paths: ['partytable/**', 'package-lock.json', '.github/workflows/toastparty.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: toastparty-${{ github.ref }}
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test -w partytable
+      - run: npm run build:firebase -w partytable
+      - if: github.ref == 'refs/heads/main'
+        uses: FirebaseExtended/action-hosting-deploy@29553fc0f0df023a63adbadd02d89f8e4011932a # v0.12.0
+        with:
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_TOASTPARTY_A2640 }}
+          projectId: toastparty-a2640
+          channelId: live
+          entryPoint: partytable

@@ -2,8 +2,9 @@ import { paint } from '../art'
 import { newRound, pace, pick, shuffled, type Round } from '../logic/unlucky'
 import { buzz, sfx } from '../sound'
 import { Stage } from '../stage'
-import { SUSHI_NAMES } from '../sushi-names'
 import spots from '../sushi-spots.json'
+import { food, t } from '../lang'
+import { type Food } from '../lang/food'
 
 const KINDS = spots.kinds
 const IMAGES = ['sushi', 'sushi-far', 'goo', 'cat-happy', 'cat-peek', 'cat-shock', ...KINDS.flatMap((k) => ['sleep', 'yum', 'evil'].map((m) => `bit-${k}-${m}`))]
@@ -115,7 +116,7 @@ export class Sushi extends Stage {
     sfx.sting()
     buzz(120)
     this.cameras.main.flash(160, 170, 255, 60)
-    const word = this.text(0, 330, 'WASABI!', 190, '#d8ff6a').setStroke('#1f5a1a', 30).setAngle(-5).setScale(0.2)
+    const word = this.text(0, 330, t('WASABI!'), 190, '#d8ff6a').setStroke('#1f5a1a', 30).setAngle(-5).setScale(0.2)
     this.root.add(word)
     this.tweens.add({ targets: word, scale: 1, duration: 260, ease: 'Back.out' })
     this.tweens.add({ targets: b.img, angle: { from: -4, to: 4 }, duration: 70, yoyo: true, repeat: 7 })
@@ -129,6 +130,6 @@ export class Sushi extends Stage {
     word.destroy()
     this.tweens.add({ targets: goo, scale: 2.15, y: 24, duration: 1600, ease: 'Sine.out' })
     await this.lossOver()
-    this.verdict({ angle: null, color: 0xd8ff6a, big: 'DRINK!', small: SUSHI_NAMES[b.kind], shade: 0.4, again: () => this.scene.restart() })
+    this.verdict({ angle: null, color: 0xd8ff6a, big: t('YOU LOSE!'), small: food(`sushi-${b.kind}` as Food), shade: 0.4, again: () => this.scene.restart() })
   }
 }

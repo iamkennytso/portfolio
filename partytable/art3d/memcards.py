@@ -4,7 +4,7 @@ from PIL import Image, ImageDraw, ImageFilter
 O = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'out'); K = 4; W, H = 138 * K, 172 * K
 # Its background, light and deep, and what is printed on that.
 LOOK = dict(ginger=('#5fd8cc', '#1f9fa3', 'dots'), void=('#ffb14a', '#f0701e', 'rays'), rag=('#ffb3d0', '#f0709f', 'dots'), calico=('#8fd2ff', '#3f93e6', 'paws'), tuxedo=('#ffe08a', '#f5b52e', 'stripes'),
-    blue=('#ff9a8a', '#e6503f', 'paws'), sphynx=('#c6ec7a', '#74b83a', 'dots'), persian=('#b58cf0', '#6d3fc4', 'rays'), bengal=('#4fc07a', '#14753f', 'stripes'), fold=('#5a74d8', '#263a94', 'stars'), martini=('#ff7fc4', '#c22f8c', 'rays'), thief=('#e8495f', '#8f1430', 'stripes'))
+    blue=('#ff9a8a', '#e6503f', 'paws'), sphynx=('#c6ec7a', '#74b83a', 'dots'), persian=('#b58cf0', '#6d3fc4', 'rays'), bengal=('#4fc07a', '#14753f', 'stripes'), fold=('#5a74d8', '#263a94', 'stars'), milkshake=('#ff7fc4', '#c22f8c', 'rays'), thief=('#e8495f', '#8f1430', 'stripes'))
 rgb = lambda h: tuple(int(h[i:i + 2], 16) for i in (1, 3, 5))
 Y, X = np.mgrid[0:H, 0:W]
 def rr(x0, y0, x1, y1, r):
@@ -52,8 +52,11 @@ def back():
     c = blank('#fff8ea', '#d9b98c'); panel(c, '#ff6f8f', '#c4224e', 'paws', .13); t = Image.open(f'{O}/mem-back.png').convert('RGBA'); t = t.crop(t.getbbox()); w = 74 * K; t = t.resize((w, round(w * t.height / t.width)), Image.LANCZOS)
     L = Image.new('RGBA', (W, H)); L.paste(t, ((W - w) // 2, (H - 2 * K - t.height) // 2)); al = L.getchannel('A'); on(c, '#5a0820', Image.fromarray(np.roll(np.asarray(al), 4 * K, 0)).filter(ImageFilter.GaussianBlur(3 * K)).point(lambda v: int(v * .5)))
     c.alpha_composite(L); on(c, '#2a0a20', light(inner, 2, 2, .45)); return c
-pics = {n: card(n) for n in LOOK}; pics['back'] = back()
+want = sys.argv[1:]      # Named cards only, when the other cats' renders are not to hand.
+pics = {n: card(n) for n in want or LOOK}
+if not want: pics['back'] = back()
 for n, p in pics.items(): p.save(f'{O}/card-{n}.png')
+if want: sys.exit()
 wood = Image.open(f'{O}/menu-wood.png').convert('RGB'); cw, ch, g = 276, 344, 14; w, h = 5 * (cw + g) + 60, 3 * (ch + g) + 60
 s = wood.resize((w, round(w * wood.height / wood.width))).crop((0, 300, w, 300 + h))
 for i, n in enumerate(pics): row = i // 5; k = 3 if row == 2 else 5; p = pics[n].resize((cw, ch), Image.LANCZOS); s.paste(p, (round((w - k * (cw + g) + g) / 2 + i % 5 * (cw + g)), 34 + row * (ch + g)), p)

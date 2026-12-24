@@ -1,4 +1,4 @@
-"""python make menu pictures: menu.py croc|cards|title|wood"""
+"""python make menu pictures: menu.py croc|cards|wood"""
 from scene import *
 what = sys.argv[1]
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -53,20 +53,6 @@ if what == 'cards':
     card('card-back', (-.90, -.05, .86), math.radians(24), .10); card('card-void', (.05, .12, 1.02), math.radians(2), .14); card('card-rag', (1.05, -.18, 1.22), math.radians(-20), .18)
     aim((0, .1, .3), math.radians(50), across=7.6); cam.dof.use_dof = False
     setup(1., 96, True, (-500, -500, 500, 500)); render('menu-cards')
-
-if what == 'title':
-    drop(False); lamps(1.1); cam.dof.use_dof = False
-    font = bpy.data.fonts.load(os.path.join(HERE, '..', 'node_modules', '@fontsource', 'lilita-one', 'files', 'lilita-one-latin-400-normal.woff'))
-    face = Mat('face', rough=.18, coat=1.); (_, ty, _z), _c = face.xyz(); face.color(face.ramp(face.math('MULTIPLY_ADD', ty, .95, .5), [(.1, '#ff8a00'), (.5, '#ffc400'), (.9, '#fff06a')]))
-    back = Mat('back', '#6d1230', rough=.25, coat=1.)
-    x = -.0
-    def word(mat, grow, depth, z):
-        c = bpy.data.curves.new('t', 'FONT'); c.body = 'PARTY TABLE'; c.font = font; c.align_x = 'CENTER'; c.align_y = 'CENTER'; c.size = 1.7; c.space_character = 1.04
-        c.extrude = depth; c.bevel_depth = .055; c.bevel_resolution = 6; c.offset = grow; c.resolution_u = 24
-        o = bpy.data.objects.new('t', c); col.objects.link(o); c.materials.append(mat.m); o.location = (0, 0, z)
-    word(back, .13, .16, 0.); word(face, 0., .10, .30)
-    aim((0, 0, .2), math.radians(74), 16, 9.4)
-    setup(1., 96, True, (-500, -160, 500, 160)); render('menu-title')
 
 if what == 'wood':
     drop(False); aim(across=7.6); cam.dof.use_dof = False
